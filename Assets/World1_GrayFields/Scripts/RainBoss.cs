@@ -14,6 +14,8 @@ public class RainBoss : MonoBehaviour
 
     public float rainInterval = 1.5f;
     public float activationDistance = 8f;
+    [SerializeField] private GameObject completeScreen;
+    [SerializeField] private Material particleMaterial;
 
     private Vector3 startPosition;
     private bool isAttacking = false;
@@ -21,6 +23,8 @@ public class RainBoss : MonoBehaviour
     void Start()
     {
         startPosition = transform.position;
+        if (particleMaterial != null)
+            GrayFields.EnemyParticles.CreateTrail(transform, particleMaterial, storm: true);
     }
 
     void Update()
@@ -83,13 +87,24 @@ public class RainBoss : MonoBehaviour
 
     public void TakeDamage()
     {
+        if (health <= 0)
+            return;
+
         health--;
+        if (particleMaterial != null)
+            GrayFields.EnemyParticles.PlayBurst(transform.position, particleMaterial, storm: true, defeated: health <= 0);
 
         Debug.Log("RainBoss health: " + health);
 
         if (health <= 0)
         {
             CancelInvoke("DropRain");
+            if (completeScreen != null)
+            {
+                if (player != null && player.TryGetComponent(out GrayFields.PlayerHealth playerHealth))
+                    playerHealth.CompleteWorld();
+                completeScreen.SetActive(true);
+            }
             Destroy(gameObject);
             Debug.Log("World 1 Complete");
         }

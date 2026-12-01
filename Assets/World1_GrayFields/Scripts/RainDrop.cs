@@ -14,8 +14,8 @@ public class RainDrop : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            PlayerHealth playerHealth =
-                other.GetComponent<PlayerHealth>();
+            GrayFields.PlayerHealth playerHealth =
+                other.GetComponent<GrayFields.PlayerHealth>();
 
             if (playerHealth != null)
             {

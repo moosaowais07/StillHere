@@ -1,23 +1,26 @@
 
 using UnityEngine;
 
-public class Checkpoint : MonoBehaviour
+namespace GrayFields
 {
-    public bool activated = false;
-
-    private void OnTriggerEnter2D(Collider2D other)
+    public class Checkpoint : MonoBehaviour
     {
-        if (!other.CompareTag("Player"))
-            return;
+        public bool activated = false;
 
-        CheckpointManager manager =
-            FindFirstObjectByType<CheckpointManager>();
-
-        if (manager != null)
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            manager.SetCheckpoint(transform.position);
-            activated = true;
-            Debug.Log("Checkpoint activated!");
+            if (!other.CompareTag("Player"))
+                return;
+
+            CheckpointManager manager =
+                FindFirstObjectByType<CheckpointManager>();
+
+            if (manager != null)
+            {
+                manager.SetCheckpoint(transform.position);
+                activated = true;
+                Debug.Log("Checkpoint activated!");
+            }
         }
     }
 }

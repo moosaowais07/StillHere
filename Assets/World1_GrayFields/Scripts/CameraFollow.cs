@@ -1,28 +1,31 @@
 
 using UnityEngine;
 
-public class CameraFollow : MonoBehaviour
+namespace GrayFields
 {
-    public Transform target;
-    public float smoothSpeed = 5f;
-
-    void LateUpdate()
+    public class CameraFollow : MonoBehaviour
     {
-        if (target == null)
+        public Transform target;
+        public float smoothSpeed = 5f;
+
+        void LateUpdate()
         {
-            return;
+            if (target == null)
+            {
+                return;
+            }
+
+            Vector3 targetPosition = new Vector3(
+                target.position.x,
+                target.position.y,
+                transform.position.z
+            );
+
+            transform.position = Vector3.Lerp(
+                transform.position,
+                targetPosition,
+                smoothSpeed * Time.deltaTime
+            );
         }
-
-        Vector3 targetPosition = new Vector3(
-            target.position.x,
-            target.position.y,
-            transform.position.z
-        );
-
-        transform.position = Vector3.Lerp(
-            transform.position,
-            targetPosition,
-            smoothSpeed * Time.deltaTime
-        );
     }
 }
