@@ -16,6 +16,8 @@ public class PlayerController : MonoBehaviour
     private bool isJumping;
     private Rigidbody2D rb;
     private bool isGrounded;
+    private MovingPlatform ridingPlatform;
+    private float moveInput;
 
     void Start()
     {
@@ -24,9 +26,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        float move = Input.GetAxisRaw("Horizontal");
+        moveInput = Input.GetAxisRaw("Horizontal");
         rb.linearVelocity = new Vector2(
-            move * moveSpeed,
+            moveInput * moveSpeed + (ridingPlatform != null ? ridingPlatform.HorizontalVelocity : 0f),
             rb.linearVelocity.y
         );
 
@@ -38,6 +40,7 @@ public class PlayerController : MonoBehaviour
             );
 
             isGrounded = false;
+            ridingPlatform = null;
             isJumping = true;
             jumpHoldTimer = 0f;
         }
@@ -62,20 +65,51 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void FixedUpdate()
+    {
+        if (ridingPlatform != null)
+            rb.linearVelocityX = moveInput * moveSpeed + ridingPlatform.HorizontalVelocity;
+    }
+
+    void OnDisable()
+    {
+        ridingPlatform = null;
+        isGrounded = false;
+        isJumping = false;
+    }
+
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
-            isGrounded = true;
+        OnCollisionStay2D(collision);
     }
 
     void OnCollisionStay2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
-            isGrounded = true;
+        if (!collision.gameObject.CompareTag("Ground"))
+            return;
+
+        isGrounded = true;
+        if (!collision.gameObject.TryGetComponent(out MovingPlatform platform) || !platform.CarriesPlayer)
+            return;
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y > 0.5f)
+            {
+                ridingPlatform = platform;
+                return;
+            }
+        }
+
+        if (ridingPlatform == platform)
+            ridingPlatform = null;
     }
 
     void OnCollisionExit2D(Collision2D collision)
     {
+        if (ridingPlatform != null && collision.gameObject == ridingPlatform.gameObject)
+            ridingPlatform = null;
+
         if (collision.gameObject.CompareTag("Ground"))
             isGrounded = false;
     }
