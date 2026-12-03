@@ -1,7 +1,8 @@
 using UnityEngine;
 
-//it keeps track of which room Saad is in, moves the camera, tells Ayesha where to
-//appear, and decides what happens when Saad uses a door.
+// Runs World 3. Put ONE of these in the scene, on an empty object called "MazeManager".
+// It keeps track of which room Saad is in, moves the camera, tells Ayesha where to
+// appear, and decides what happens when Saad uses a door.
 public class MazeManager : MonoBehaviour
 {
     public static MazeManager Instance { get; private set; }
@@ -27,6 +28,13 @@ public class MazeManager : MonoBehaviour
     string message = "";
     float messageTimer;
 
+    // Stats for Analytics
+    float worldStartTime;
+    float roomStartTime;
+    int wrongDoorCount;
+    int hazardHitCount;
+    int roomsVisited;
+
     void Awake()
     {
         Instance = this;
@@ -49,6 +57,7 @@ public class MazeManager : MonoBehaviour
             Debug.LogError("MazeManager: drag your rooms into the Rooms list.");
             return;
         }
+        worldStartTime = Time.time;
         EnterRoom(rooms[0], true);
     }
 
@@ -59,8 +68,26 @@ public class MazeManager : MonoBehaviour
         if (door.doorType == MazeDoor.DoorType.Exit)
         {
             worldComplete = true;
+            AnalyticsManager.Record(new W3WorldCompleteEvent
+            {
+                TotalTime = Time.time - worldStartTime,
+                WrongDoorCount = wrongDoorCount,
+                HazardHitCount = hazardHitCount,
+                RoomsVisited = roomsVisited
+            });
+            AnalyticsManager.Flush(); // upload straight away so the result isn't lost
             ShowMessage("World 3 complete", 9999f);
             return;
+        }
+
+        if (door.doorType == MazeDoor.DoorType.Wrong)
+        {
+            wrongDoorCount++;
+            AnalyticsManager.Record(new W3WrongDoorEvent
+            {
+                RoomName = CurrentRoom != null ? CurrentRoom.name : "none",
+                LeadsToRoom = door.leadsTo != null ? door.leadsTo.name : "same room"
+            });
         }
 
         // A door that has a room dragged into "Leads To" always goes there.
@@ -82,7 +109,7 @@ public class MazeManager : MonoBehaviour
         }
     }
 
-    //used by wrong doors with no Leads To, and by pits and spikes.
+    // Used by wrong doors with no Leads To, and by pits and spikes.
     public void SendBackToRoomStart(string text)
     {
         if (CurrentRoom == null) return;
@@ -90,8 +117,39 @@ public class MazeManager : MonoBehaviour
         if (!string.IsNullOrEmpty(text)) ShowMessage(text, 2f);
     }
 
+    // Called by pits and spikes (MazeHazard).
+    public void ReportHazardHit(string hazardType)
+    {
+        hazardHitCount++;
+        AnalyticsManager.Record(new W3HazardHitEvent
+        {
+            RoomName = CurrentRoom != null ? CurrentRoom.name : "none",
+            HazardType = hazardType
+        });
+    }
+
+    // Called by a dark hand when it catches Ayesha.
+    public void ReportAyeshaGrabbed()
+    {
+        AnalyticsManager.Record(new W3AyeshaGrabbedEvent
+        {
+            RoomName = CurrentRoom != null ? CurrentRoom.name : "none"
+        });
+    }
+
     void EnterRoom(MazeRoom room, bool instant)
     {
+        roomsVisited++;
+        AnalyticsManager.Record(new W3RoomEnteredEvent
+        {
+            RoomName = room.name,
+            IsLostRoom = room.ayeshaSpot == null,
+            PreviousRoom = CurrentRoom != null ? CurrentRoom.name : "none",
+            TimeInPreviousRoom = CurrentRoom != null ? Time.time - roomStartTime : 0f,
+            TimeInWorld = Time.time - worldStartTime
+        });
+        roomStartTime = Time.time;
+
         CurrentRoom = room;
         MovePlayer(room.startPoint.position);
 
@@ -134,7 +192,7 @@ public class MazeManager : MonoBehaviour
         messageTimer = seconds;
     }
 
-    // Simple on screen text for the prototype
+    // Simple on screen text for the prototype (no UI setup needed).
     void OnGUI()
     {
         GUIStyle small = new GUIStyle(GUI.skin.label);

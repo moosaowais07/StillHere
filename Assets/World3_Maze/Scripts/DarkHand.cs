@@ -2,7 +2,7 @@ using UnityEngine;
 
 // A dark hand that comes out of the wall and tries to grab Ayesha.
 // If it reaches her, her light goes out. Saad hits it (J) to make it let go and pull back.
-// It only reaches for her when she is within range.
+// It only reaches for her when she is in the same room (within "Reach Range").
 public class DarkHand : MonoBehaviour, IHittable
 {
     public AyeshaGuide ayesha;
@@ -64,6 +64,7 @@ public class DarkHand : MonoBehaviour, IHittable
                 if (Vector3.Distance(transform.position, target) <= grabDistance)
                 {
                     ayesha.Grab();
+                    if (MazeManager.Instance != null) MazeManager.Instance.ReportAyeshaGrabbed();
                     state = State.Holding;
                 }
                 break;
