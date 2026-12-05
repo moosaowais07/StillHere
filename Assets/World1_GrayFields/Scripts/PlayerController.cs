@@ -12,23 +12,27 @@ public class PlayerController : MonoBehaviour
     public float jumpHoldForce = 5f;
     public float maxJumpHoldTime = 0.3f;
 
+    public float HorizontalMoveSpeed => isActiveAndEnabled ? moveInput * moveSpeed : 0f;
+
     private float jumpHoldTimer;
     private bool isJumping;
     private Rigidbody2D rb;
     private bool isGrounded;
     private MovingPlatform ridingPlatform;
     private float moveInput;
+    private SaadAnimator saadAnimator;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        saadAnimator = GetComponent<SaadAnimator>();
     }
 
     void Update()
     {
         moveInput = Input.GetAxisRaw("Horizontal");
         rb.linearVelocity = new Vector2(
-            moveInput * moveSpeed + (ridingPlatform != null ? ridingPlatform.HorizontalVelocity : 0f),
+            HorizontalMoveSpeed + (ridingPlatform != null ? ridingPlatform.HorizontalVelocity : 0f),
             rb.linearVelocity.y
         );
 
@@ -68,7 +72,7 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         if (ridingPlatform != null)
-            rb.linearVelocityX = moveInput * moveSpeed + ridingPlatform.HorizontalVelocity;
+            rb.linearVelocityX = HorizontalMoveSpeed + ridingPlatform.HorizontalVelocity;
     }
 
     void OnDisable()
@@ -89,7 +93,7 @@ public class PlayerController : MonoBehaviour
             return;
 
         isGrounded = true;
-        if (!collision.gameObject.TryGetComponent(out MovingPlatform platform) || !platform.CarriesPlayer)
+        if (!collision.gameObject.TryGetComponent(out MovingPlatform platform))
             return;
 
         for (int i = 0; i < collision.contactCount; i++)
@@ -116,6 +120,8 @@ public class PlayerController : MonoBehaviour
 
     void Attack()
     {
+        if (saadAnimator != null) saadAnimator.PlayPunch();
+
         Collider2D[] enemies = Physics2D.OverlapCircleAll(
             transform.position, attackRange
         );

@@ -3,8 +3,9 @@ using UnityEngine;
 
 public class WeightSystem : MonoBehaviour
 {
-    public float timeToReachMaximumWeight = 120f;
+    [Min(0.01f)] public float timeToReachMaximumWeight = 120f;
     public float weightIncreaseRate = 1f;
+    [SerializeField, Min(0f)] private float weightPerHit = 15f;
 
     public float speedLossAtMaximumWeight = 3f;
     public float jumpLossAtMaximumWeight = 1f;
@@ -42,5 +43,10 @@ public class WeightSystem : MonoBehaviour
     public void CollectMemory()
     {
         weight = Mathf.Max(0f, weight - 30f);
+    }
+
+    public void AddHitWeight()
+    {
+        weight = Mathf.Clamp(weight + weightPerHit, 0f, timeToReachMaximumWeight);
     }
 }

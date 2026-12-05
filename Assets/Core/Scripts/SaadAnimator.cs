@@ -1,8 +1,6 @@
 using UnityEngine;
 
-// Plays Saad's animations (Idle, Run, Jump, Fall) and turns him to face the way he's moving.
-// It only watches the player's Rigidbody, so it works with any movement script
-// (the PlaceholderPlayer now, or Hamza's player later) without changing that script.
+// Drives Saad's movement animations from his Rigidbody and plays punches on request.
 
 //   Speed          (Float)  how fast he's moving left/right
 //   VerticalSpeed  (Float)  going up (+) or falling (-)
@@ -10,6 +8,8 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class SaadAnimator : MonoBehaviour
 {
+    static readonly int PunchState = Animator.StringToHash("Base Layer.Saad_Punch");
+
     [Tooltip("Leave empty to use the Rigidbody 2D on this object.")]
     public Rigidbody2D body;
 
@@ -21,6 +21,7 @@ public class SaadAnimator : MonoBehaviour
 
     Animator animator;
     Collider2D col;
+    PlayerController grayFieldsMovement;
 
     void Awake()
     {
@@ -28,6 +29,14 @@ public class SaadAnimator : MonoBehaviour
         if (body == null) body = GetComponent<Rigidbody2D>();
         if (sprite == null) sprite = GetComponent<SpriteRenderer>();
         col = GetComponent<Collider2D>();
+        grayFieldsMovement = GetComponent<PlayerController>();
+    }
+
+    public void PlayPunch()
+    {
+        const int baseLayer = 0;
+        if (animator.HasState(baseLayer, PunchState))
+            animator.Play(PunchState, baseLayer, 0f);
     }
 
     void Update()
@@ -40,15 +49,17 @@ public class SaadAnimator : MonoBehaviour
         Vector2 v = body.velocity;
 #endif
 
-        animator.SetFloat("Speed", Mathf.Abs(v.x));
+        // A moving platform can carry Saad even when he is standing still.
+        float horizontalSpeed = grayFieldsMovement != null ? grayFieldsMovement.HorizontalMoveSpeed : v.x;
+        animator.SetFloat("Speed", Mathf.Abs(horizontalSpeed));
         animator.SetFloat("VerticalSpeed", v.y);
         animator.SetBool("IsGrounded", IsGrounded());
 
-        // Face the direction he's moving 
+        // Face the direction he's moving under his own control.
         if (sprite != null)
         {
-            if (v.x > 0.05f) sprite.flipX = artFacesLeft;
-            else if (v.x < -0.05f) sprite.flipX = !artFacesLeft;
+            if (horizontalSpeed > 0.05f) sprite.flipX = artFacesLeft;
+            else if (horizontalSpeed < -0.05f) sprite.flipX = !artFacesLeft;
         }
     }
 
