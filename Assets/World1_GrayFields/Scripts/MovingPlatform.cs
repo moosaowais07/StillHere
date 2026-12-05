@@ -11,7 +11,6 @@ public class MovingPlatform : MonoBehaviour
     [SerializeField, Min(0f)] private float synchronizedLegDuration;
     [SerializeField, Min(0f)] private float synchronizedStartDelay;
 
-    public bool CarriesPlayer => synchronizedLegDuration > 0f;
     public float HorizontalVelocity { get; private set; }
 
     private Rigidbody2D rb;
@@ -27,30 +26,29 @@ public class MovingPlatform : MonoBehaviour
     void FixedUpdate()
     {
         if (pointA == null || pointB == null)
+        {
+            HorizontalVelocity = 0f;
             return;
+        }
 
-        if (CarriesPlayer)
+        Vector2 nextPosition;
+        if (synchronizedLegDuration > 0f)
         {
             float cycleTime = Mathf.Repeat(Time.fixedTime - synchronizedStartDelay, 2f * synchronizedLegDuration);
             bool returning = cycleTime >= synchronizedLegDuration;
             float elapsed = returning ? cycleTime - synchronizedLegDuration : cycleTime;
             Vector2 from = returning ? pointB.position : pointA.position;
             Vector2 to = returning ? pointA.position : pointB.position;
-            Vector2 next = Vector2.MoveTowards(from, to, speed * elapsed);
-            HorizontalVelocity = (next.x - rb.position.x) / Time.fixedDeltaTime;
-            rb.MovePosition(next);
-            return;
+            nextPosition = Vector2.MoveTowards(from, to, speed * elapsed);
         }
-
-        Vector2 newPosition = Vector2.MoveTowards(rb.position,target,speed * Time.fixedDeltaTime);
-        rb.MovePosition(newPosition);
-
-        if (Vector2.Distance(newPosition, target) < 0.05f)
+        else
         {
-            if (target == (Vector2)pointB.position)
-                target = pointA.position;
-            else
-                target = pointB.position;
+            nextPosition = Vector2.MoveTowards(rb.position, target, speed * Time.fixedDeltaTime);
+            if (Vector2.Distance(nextPosition, target) < 0.05f)
+                target = target == (Vector2)pointB.position ? pointA.position : pointB.position;
         }
+
+        HorizontalVelocity = (nextPosition.x - rb.position.x) / Time.fixedDeltaTime;
+        rb.MovePosition(nextPosition);
     }
 }

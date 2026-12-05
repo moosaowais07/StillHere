@@ -179,4 +179,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b4fb57e5439f924da1658346f13485a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RainDrop
-  damage: 1

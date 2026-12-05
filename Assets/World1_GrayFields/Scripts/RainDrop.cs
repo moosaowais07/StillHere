@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class RainDrop : MonoBehaviour
 {
-    public int damage = 1;
-
     void Start()
     {
         Destroy(gameObject, 5f);
@@ -14,13 +12,8 @@ public class RainDrop : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GrayFields.PlayerHealth playerHealth =
-                other.GetComponent<GrayFields.PlayerHealth>();
-
-            if (playerHealth != null)
-            {
-                playerHealth.TakeDamage();
-            }
+            if (other.TryGetComponent(out GrayFields.World1PlayerState player))
+                player.TakeHit();
 
             Destroy(gameObject);
         }

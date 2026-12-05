@@ -32,9 +32,9 @@ public class FogEnemy : MonoBehaviour
         if (particleMaterial != null)
             GrayFields.EnemyParticles.CreateTrail(transform, particleMaterial, storm: false);
 
-        GrayFields.PlayerHealth playerHealth = FindFirstObjectByType<GrayFields.PlayerHealth>();
-        if (playerHealth != null)
-            player = playerHealth.transform;
+        GrayFields.World1PlayerState playerState = FindFirstObjectByType<GrayFields.World1PlayerState>();
+        if (playerState != null)
+            player = playerState.transform;
     }
 
     private void FixedUpdate()
@@ -89,11 +89,9 @@ public class FogEnemy : MonoBehaviour
             return;
         }
 
-        GrayFields.PlayerHealth player = other.GetComponent<GrayFields.PlayerHealth>();
-
-        if (player != null)
+        if (health > 0 && other.TryGetComponent(out GrayFields.World1PlayerState playerState))
         {
-            player.TakeDamage();
+            playerState.TakeHit();
             nextDamageTime = Time.time + damageCooldown;
         }
     }
