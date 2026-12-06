@@ -26,7 +26,7 @@ public class DarknessOverlay : MonoBehaviour
     [Header("Drawing order")]
     [Tooltip("Must be drawn on top of everything. Only change this if you use other Sorting Layers.")]
     public string sortingLayerName = "Darkness";
-
+ 
     public int sortingOrder = 1000;
 
     const float sheetSize = 60f;   //the black sheet is 60 x 60 units, much bigger than the screen
