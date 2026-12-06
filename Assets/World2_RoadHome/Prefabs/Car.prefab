@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7019153414262507363}
   - component: {fileID: 2798447255649213237}
   - component: {fileID: 7653249797980402014}
+  - component: {fileID: 3190916300061484638}
   m_Layer: 0
   m_Name: Car
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 20, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -81,11 +82,11 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.025097746, g: 0.13012093, b: 0.8867924, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: -6466362159678521495, guid: c72aeedab243f564d8dc9575079d1c63, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
@@ -131,13 +132,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 3.15, y: 1.45}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2.6, y: 1.1}
   m_EdgeRadius: 0
 --- !u!114 &7653249797980402014
 MonoBehaviour:
@@ -152,4 +153,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarEnemy
   speed: 12
-  lifetime: 2
+  despawnBehindPlayer: 25
+  lifetime: 10
+--- !u!114 &3190916300061484638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353401086235897359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 145c91d0784013b47b0bd0933e66bb16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteFlipbook
+  frames:
+  - {fileID: -6466362159678521495, guid: c72aeedab243f564d8dc9575079d1c63, type: 3}
+  - {fileID: 7163418492459819434, guid: 8ee9ec4cbd0083a41b12bc45049494cd, type: 3}
+  fps: 6

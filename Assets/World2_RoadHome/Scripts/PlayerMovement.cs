@@ -14,11 +14,16 @@ public class PlayerMovement : MonoBehaviour
     public float minSpeedMultiplier = 0.4f;
     public float minJumpMultiplier = 0.6f;
     Rigidbody2D rigbody;
+
+    Animator anim;
+    Collider2D col;
     SpriteRenderer spriterend;
     void Start()
     {
         rigbody = GetComponent<Rigidbody2D>();
         spriterend = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
+        col = GetComponent<Collider2D>();
     }
 
     // Update is called once per frame
@@ -42,10 +47,17 @@ public class PlayerMovement : MonoBehaviour
 
         rigbody.linearVelocity = new Vector2(move * speed * speedMult, rigbody.linearVelocity.y);
 
-        bool isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.1f, groundsLayer);
+        Vector2 feet = new Vector2(col.bounds.center.x, col.bounds.min.y);
+        bool isGrounded = Physics2D.OverlapCircle(feet, 0.15f, groundsLayer);
         if (isGrounded && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             rigbody.linearVelocity = new Vector2(rigbody.linearVelocity.x, jumpForce * jumpMult);
+        }
+        if (move != 0f) spriterend.flipX = move < 0f;
+        if (anim != null)
+        {
+            anim.SetFloat("Speed", Mathf.Abs(move));
+            anim.SetBool("Grounded", isGrounded);
         }
     }
     public void Lighten(float amount)

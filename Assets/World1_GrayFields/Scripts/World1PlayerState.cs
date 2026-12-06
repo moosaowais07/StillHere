@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace GrayFields
@@ -5,37 +6,122 @@ namespace GrayFields
     [RequireComponent(typeof(WeightSystem))]
     public class World1PlayerState : MonoBehaviour
     {
+        [SerializeField] private CanvasGroup introScreen;
+        [SerializeField] private Transform titleCard;
+        [SerializeField] private GameObject notYetScreen;
+
         private WeightSystem weight;
+        private PlayerController movement;
+        private Rigidbody2D body;
+        private bool screenShowing;
         private bool worldCompleted;
 
         private void Awake()
         {
             weight = GetComponent<WeightSystem>();
+            movement = GetComponent<PlayerController>();
+            body = GetComponent<Rigidbody2D>();
+        }
+
+        private IEnumerator Start()
+        {
+            if (introScreen == null)
+                yield break;
+
+            yield return ShowDuringGameplayPause(PlayIntro());
+        }
+
+        private IEnumerator PlayIntro()
+        {
+            const float holdTime = 3f;
+            const float fadeTime = 1.5f;
+            const float driftScale = 1.06f;
+
+            Vector3 originalScale = titleCard != null ? titleCard.localScale : Vector3.one;
+            for (float elapsed = 0f; elapsed < holdTime; elapsed += Time.unscaledDeltaTime)
+            {
+                if (titleCard != null)
+                    titleCard.localScale = originalScale * Mathf.Lerp(1f, driftScale, elapsed / holdTime);
+                yield return null;
+            }
+
+            if (titleCard != null)
+                titleCard.localScale = originalScale;
+
+            for (float elapsed = 0f; elapsed < fadeTime; elapsed += Time.unscaledDeltaTime)
+            {
+                introScreen.alpha = 1f - elapsed / fadeTime;
+                yield return null;
+            }
+
+            introScreen.gameObject.SetActive(false);
         }
 
         public void TakeHit()
         {
-            if (!worldCompleted)
+            if (!worldCompleted && !screenShowing)
                 weight.AddHitWeight();
         }
 
         public void RespawnAfterFall()
         {
-            if (worldCompleted)
+            if (worldCompleted || screenShowing)
                 return;
 
             CheckpointManager manager = FindFirstObjectByType<CheckpointManager>();
+            if (manager == null)
+            {
+                Debug.LogWarning("CheckpointManager not found!");
+                return;
+            }
+
+            if (notYetScreen == null)
+            {
+                manager.RespawnPlayer(gameObject);
+                return;
+            }
+
+            StartCoroutine(ShowDuringGameplayPause(ShowNotYet(manager)));
+        }
+
+        private IEnumerator ShowNotYet(CheckpointManager manager)
+        {
+            notYetScreen.SetActive(true);
+            yield return new WaitForSecondsRealtime(2f);
             if (manager != null)
                 manager.RespawnPlayer(gameObject);
-            else
-                Debug.LogWarning("CheckpointManager not found!");
+            notYetScreen.SetActive(false);
+        }
+
+        private IEnumerator ShowDuringGameplayPause(IEnumerator screen)
+        {
+            screenShowing = true;
+            bool movementEnabled = movement != null && movement.enabled;
+            bool weightEnabled = weight.enabled;
+            bool bodySimulated = body != null && body.simulated;
+
+            if (movement != null)
+                movement.enabled = false;
+            weight.enabled = false;
+            if (body != null)
+                body.simulated = false;
+
+            yield return screen;
+
+            weight.enabled = weightEnabled;
+            if (!worldCompleted)
+            {
+                if (movement != null)
+                    movement.enabled = movementEnabled;
+                if (body != null)
+                    body.simulated = bodySimulated;
+            }
+            screenShowing = false;
         }
 
         public void CompleteWorld()
         {
             worldCompleted = true;
-            PlayerController movement = GetComponent<PlayerController>();
-            Rigidbody2D body = GetComponent<Rigidbody2D>();
             if (movement != null)
                 movement.enabled = false;
             if (body != null)
