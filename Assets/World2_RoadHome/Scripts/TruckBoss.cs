@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.EditorTools;
 using UnityEngine;
 
 public class TruckBoss : MonoBehaviour
@@ -14,6 +15,8 @@ public class TruckBoss : MonoBehaviour
     public float delayBetweenPasses = 3f;
 
     public bool finished;
+
+    public ObjectPooling pool;
     bool started;
 
     void OnTriggerEnter2D(Collider2D other)
@@ -35,9 +38,10 @@ public class TruckBoss : MonoBehaviour
             yield return new WaitForSeconds(delayBetweenPasses);
 
             Vector3 pos = new Vector3(player.position.x + spawnDistanceAhead, spawnY, 0f);
-            GameObject truck = Instantiate(truckPrefab, pos, Quaternion.identity);
+            GameObject truck = pool.Get(truckPrefab, pos, Quaternion.identity);
 
             CarEnemy car = truck.GetComponent<CarEnemy>();
+            car.pool = pool;
             car.speed = speed;
             car.lifetime = 60f;
 
@@ -46,11 +50,18 @@ public class TruckBoss : MonoBehaviour
                 yield return null;
             }
 
-            if (truck != null) Destroy(truck);
+            if (truck != null && truck.activeInHierarchy) pool.Release(truck);
             speed += speedIncrease;
         }
 
         finished = true;
         if (carSpawner != null) carSpawner.enabled = true;
+    }
+
+    public void Abort()
+    {
+        StopAllCoroutines();
+        started = true;
+        finished = true;
     }
 }
