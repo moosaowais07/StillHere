@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GrayFields
 {
@@ -131,6 +132,9 @@ namespace GrayFields
 
         public void CompleteWorld()
         {
+            if (worldCompleted)
+                return;
+
             worldCompleted = true;
             if (movement != null)
                 movement.enabled = false;
@@ -139,6 +143,23 @@ namespace GrayFields
                 body.linearVelocity = Vector2.zero;
                 body.simulated = false;
             }
+
+            StartCoroutine(LoadRoadHome());
+        }
+
+        private IEnumerator LoadRoadHome()
+        {
+            yield return new WaitForSecondsRealtime(3f);
+
+            const string roadHomePath = "Assets/World2_RoadHome/Scenes/SampleScene.unity";
+            int buildIndex = SceneUtility.GetBuildIndexByScenePath(roadHomePath);
+            if (buildIndex < 0)
+            {
+                Debug.LogError($"World 1 could not start Road Home. The running scene list does not include '{roadHomePath}'.", this);
+                yield break;
+            }
+
+            SceneManager.LoadScene(buildIndex);
         }
     }
 }

@@ -99,12 +99,10 @@ public class RainBoss : MonoBehaviour
         if (health <= 0)
         {
             CancelInvoke("DropRain");
+            if (player != null && player.TryGetComponent(out GrayFields.World1PlayerState playerState))
+                playerState.CompleteWorld();
             if (completeScreen != null)
-            {
-                if (player != null && player.TryGetComponent(out GrayFields.World1PlayerState playerState))
-                    playerState.CompleteWorld();
                 completeScreen.SetActive(true);
-            }
             Destroy(gameObject);
             Debug.Log("World 1 Complete");
         }

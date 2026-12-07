@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/World1_GrayFields/Scenes/Level1.unity
+    guid: d21b8b5af7d69af4d98c3723a62e224f
+  - enabled: 1
+    path: Assets/World2_RoadHome/Scenes/SampleScene.unity
+    guid: a347566e3e4f74a4f97358f66acb04b9
+  - enabled: 1
+    path: Assets/World3_Maze/Scenes/World3_Maze.unity
+    guid: fcc1ad2f64e667c4db78d39a98929d57
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
