@@ -159,6 +159,7 @@ namespace GrayFields
                 yield break;
             }
 
+            PlayerHealth.ResetCheckpoint();
             SceneManager.LoadScene(buildIndex);
         }
     }

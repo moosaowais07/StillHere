@@ -17,21 +17,8 @@ public class LevelIntro : MonoBehaviour
     public float holdTime = 3f;
     public float fadeTime = 1.5f;
 
-    static bool shown;
-
     IEnumerator Start()
     {
-        float hold = holdTime;
-        float fade = fadeTime;
-
-        if (shown)
-        {
-            hold = 0.2f;
-            fade = 0.8f;
-            if (titleCard != null) titleCard.SetActive(false);
-        }
-        shown = true;
-
         if (movement != null) movement.enabled = false;
         if (spawner != null) spawner.enabled = false;
         if (panic != null) panic.enabled = false;
@@ -40,14 +27,14 @@ public class LevelIntro : MonoBehaviour
         Transform card = titleCard != null ? titleCard.transform : null;
         if (titleGroup != null) titleGroup.alpha = 0f;
         float h = 0f;
-        while (h < hold)
+        while (h < holdTime)
         {
             h += Time.unscaledDeltaTime;
-            float p = Mathf.Clamp01(h / hold);
+            float p = Mathf.Clamp01(h / holdTime);
             if (titleGroup != null)
             {
                 float a = Mathf.Clamp01(h / titleFadeIn);
-                float outA = Mathf.Clamp01((hold - h) / titleFadeOut);
+                float outA = Mathf.Clamp01((holdTime - h) / titleFadeOut);
                 titleGroup.alpha = Mathf.Min(a, outA);
             }
             if (card != null) card.localScale = Vector3.one * Mathf.Lerp(1f, driftScale, p);
@@ -56,10 +43,10 @@ public class LevelIntro : MonoBehaviour
         if (card != null) card.localScale = Vector3.one;
 
         float t = 0f;
-        while (t < fade)
+        while (t < fadeTime)
         {
             t += Time.unscaledDeltaTime;
-            introScreen.alpha = 1f - Mathf.Clamp01(t / fade);
+            introScreen.alpha = 1f - Mathf.Clamp01(t / fadeTime);
             yield return null;
         }
         introScreen.alpha = 0f;

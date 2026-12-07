@@ -19,6 +19,13 @@ public class PlayerHealth : MonoBehaviour
     bool dead;
     Rigidbody2D rb;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void ResetCheckpoint()
+    {
+        hasCheckpoint = false;
+        checkpointPosition = Vector3.zero;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Start()
@@ -75,6 +82,6 @@ public class PlayerHealth : MonoBehaviour
         if (failScreen != null) failScreen.SetActive(true);
         yield return new WaitForSecondsRealtime(failScreenTime);
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene(gameObject.scene.buildIndex);
     }
 }
