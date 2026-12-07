@@ -16,6 +16,8 @@ namespace GrayFields
         private bool screenShowing;
         private bool worldCompleted;
 
+        public bool IsPlaying => !worldCompleted && !screenShowing;
+
         private void Awake()
         {
             weight = GetComponent<WeightSystem>();
@@ -59,7 +61,7 @@ namespace GrayFields
 
         public void TakeHit()
         {
-            if (!worldCompleted && !screenShowing)
+            if (IsPlaying)
                 weight.AddHitWeight();
         }
 
@@ -75,22 +77,30 @@ namespace GrayFields
                 return;
             }
 
+            bool resetWeight = weight.IsAtMaximumWeight;
             if (notYetScreen == null)
             {
-                manager.RespawnPlayer(gameObject);
+                RespawnAtCheckpoint(manager, resetWeight);
                 return;
             }
 
-            StartCoroutine(ShowDuringGameplayPause(ShowNotYet(manager)));
+            StartCoroutine(ShowDuringGameplayPause(ShowNotYet(manager, resetWeight)));
         }
 
-        private IEnumerator ShowNotYet(CheckpointManager manager)
+        private IEnumerator ShowNotYet(CheckpointManager manager, bool resetWeight)
         {
             notYetScreen.SetActive(true);
             yield return new WaitForSecondsRealtime(2f);
             if (manager != null)
-                manager.RespawnPlayer(gameObject);
+                RespawnAtCheckpoint(manager, resetWeight);
             notYetScreen.SetActive(false);
+        }
+
+        private void RespawnAtCheckpoint(CheckpointManager manager, bool resetWeight)
+        {
+            manager.RespawnPlayer(gameObject);
+            if (resetWeight)
+                weight.ResetWeight();
         }
 
         private IEnumerator ShowDuringGameplayPause(IEnumerator screen)

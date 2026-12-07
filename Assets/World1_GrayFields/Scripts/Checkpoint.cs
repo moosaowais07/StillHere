@@ -17,7 +17,7 @@ namespace GrayFields
 
             if (manager != null)
             {
-                manager.SetCheckpoint(transform.position);
+                manager.SetCheckpoint(transform);
                 activated = true;
                 Debug.Log("Checkpoint activated!");
             }

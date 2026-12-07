@@ -1,9 +1,14 @@
 
+using System.Collections;
 using UnityEngine;
 
 public class CheckpointManager : MonoBehaviour
 {
+    [SerializeField] private GameObject checkpointPopup;
+
     private Vector3 currentCheckpoint;
+    private Transform currentFlag;
+    private Coroutine popupRoutine;
 
     private void Awake()
     {
@@ -11,9 +16,27 @@ public class CheckpointManager : MonoBehaviour
             .transform.position;
     }
 
-    public void SetCheckpoint(Vector3 position)
+    public void SetCheckpoint(Transform flag)
     {
-        currentCheckpoint = position;
+        currentCheckpoint = flag.position;
+        if (currentFlag == flag)
+            return;
+
+        currentFlag = flag;
+        if (checkpointPopup == null)
+            return;
+
+        if (popupRoutine != null)
+            StopCoroutine(popupRoutine);
+        popupRoutine = StartCoroutine(ShowCheckpointPopup());
+    }
+
+    private IEnumerator ShowCheckpointPopup()
+    {
+        checkpointPopup.SetActive(true);
+        yield return new WaitForSecondsRealtime(2f);
+        checkpointPopup.SetActive(false);
+        popupRoutine = null;
     }
 
     public void RespawnPlayer(GameObject player)
