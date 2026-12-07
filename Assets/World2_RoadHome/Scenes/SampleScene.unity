@@ -16434,7 +16434,7 @@ MonoBehaviour:
   truckBoss: {fileID: 1408221161}
   completeScreen: {fileID: 1406223023}
   fadeScreen: {fileID: 313425349}
-  nextScene: World3_Maze
+  nextScene: 
   brightenTo: 1
   brightenTime: 4
   requireBreathe: 0
