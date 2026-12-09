@@ -76,7 +76,10 @@ public class MazeManager : MonoBehaviour
                 RoomsVisited = roomsVisited
             });
             AnalyticsManager.Flush(); // upload straight away so the result isn't lost
-            ShowMessage("World 3 complete", 9999f);
+            if (World3Screens.Instance != null)
+                World3Screens.Instance.ShowEnd();
+            else
+                ShowMessage("World 3 complete", 9999f);
             return;
         }
 
