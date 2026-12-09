@@ -143,8 +143,6 @@ namespace GrayFields
                 body.linearVelocity = Vector2.zero;
                 body.simulated = false;
             }
-
-            StartCoroutine(LoadRoadHome());
         }
 
         private IEnumerator LoadRoadHome()

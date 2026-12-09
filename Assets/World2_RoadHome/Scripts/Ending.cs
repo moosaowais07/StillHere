@@ -49,7 +49,7 @@ public class Ending : MonoBehaviour
 
         foreach (CarEnemy car in FindObjectsByType<CarEnemy>(FindObjectsSortMode.None))
         {
-            Destroy(car.gameObject);
+            car.Despawn();
         }
 
         PlayerMovement move = player.GetComponent<PlayerMovement>();

@@ -3,24 +3,23 @@ using UnityEngine.InputSystem;
 
 public class Breathe : MonoBehaviour
 {
-    public bool unlocked = true;
+    public bool unlocked;            
     public static bool everUnlocked;
     public float slowScale = 0.5f;
     public float calmPerSecond = 0.25f;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() { everUnlocked = false; }
+
     PanicMeter panicMeter;
     float normalFixedDelta;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         panicMeter = GetComponent<PanicMeter>();
         normalFixedDelta = Time.fixedDeltaTime;
-
-        if (everUnlocked) unlocked = true;
+        unlocked = everUnlocked;
     }
-
-    // Update is called once per frame
 
     void Update()
     {

@@ -17,24 +17,58 @@ public class LevelIntro : MonoBehaviour
     public float holdTime = 3f;
     public float fadeTime = 1.5f;
 
+    static string shownFor = "";
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() { shownFor = ""; }
+
     IEnumerator Start()
     {
+        float hold = holdTime;
+        float fade = fadeTime;
+
+        bool again = shownFor == gameObject.scene.name;
+        shownFor = gameObject.scene.name;
+        if (!again) PlayerHealth.hasCheckpoint = false;
+        if (!again) Breathe.everUnlocked = false;
+
+        if (again)
+        {
+            hold = 0.2f;
+            fade = 0.8f;
+            if (titleCard != null) titleCard.SetActive(false);
+        }
+        else
+        {
+            if (titleCard != null) titleCard.SetActive(true);
+        }
+
         if (movement != null) movement.enabled = false;
         if (spawner != null) spawner.enabled = false;
         if (panic != null) panic.enabled = false;
+        if (movement != null)
+        {
+            Animator a = movement.GetComponent<Animator>();
+            if (a != null)
+            {
+                a.SetBool("Grounded", true);
+                a.SetFloat("Speed", 0f);
+            }
+        }
         introScreen.alpha = 1f;
 
         Transform card = titleCard != null ? titleCard.transform : null;
         if (titleGroup != null) titleGroup.alpha = 0f;
+
         float h = 0f;
-        while (h < holdTime)
+        while (h < hold)
         {
             h += Time.unscaledDeltaTime;
-            float p = Mathf.Clamp01(h / holdTime);
+            float p = Mathf.Clamp01(h / hold);
             if (titleGroup != null)
             {
                 float a = Mathf.Clamp01(h / titleFadeIn);
-                float outA = Mathf.Clamp01((holdTime - h) / titleFadeOut);
+                float outA = Mathf.Clamp01((hold - h) / titleFadeOut);
                 titleGroup.alpha = Mathf.Min(a, outA);
             }
             if (card != null) card.localScale = Vector3.one * Mathf.Lerp(1f, driftScale, p);
@@ -43,10 +77,10 @@ public class LevelIntro : MonoBehaviour
         if (card != null) card.localScale = Vector3.one;
 
         float t = 0f;
-        while (t < fadeTime)
+        while (t < fade)
         {
             t += Time.unscaledDeltaTime;
-            introScreen.alpha = 1f - Mathf.Clamp01(t / fadeTime);
+            introScreen.alpha = 1f - Mathf.Clamp01(t / fade);
             yield return null;
         }
         introScreen.alpha = 0f;
