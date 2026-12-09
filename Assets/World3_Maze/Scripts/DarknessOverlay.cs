@@ -100,4 +100,11 @@ public class DarknessOverlay : MonoBehaviour
         darkness = Mathf.MoveTowards(darkness, lit ? 0f : 1f, fadeSpeed * Time.deltaTime);
         sheet.color = new Color(1f, 1f, 1f, darkness);
     }
+
+    // Lets other scripts switch the darkness off and on (used by World 4's arena).
+    public void SetDark(bool on)
+    {
+        if (sheet != null && sheet.gameObject.activeSelf != on)
+            sheet.gameObject.SetActive(on);
+    }
 }

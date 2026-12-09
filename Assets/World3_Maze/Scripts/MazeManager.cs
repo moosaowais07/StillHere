@@ -18,6 +18,11 @@ public class MazeManager : MonoBehaviour
 
     [Tooltip("How quickly the camera slides to the next room.")]
     public float cameraSpeed = 8f;
+        [Tooltip("Untick in World 4 so its data doesn't mix with World 3's Analytics.")]
+    public bool sendAnalytics = true;
+
+    [Tooltip("Show 'Follow Ayesha.' in the top corner.")]
+    public bool showHint = true;
 
     public MazeRoom CurrentRoom { get; private set; }
 
@@ -68,7 +73,7 @@ public class MazeManager : MonoBehaviour
         if (door.doorType == MazeDoor.DoorType.Exit)
         {
             worldComplete = true;
-            AnalyticsManager.Record(new W3WorldCompleteEvent
+            if (sendAnalytics) AnalyticsManager.Record(new W3WorldCompleteEvent
             {
                 TotalTime = Time.time - worldStartTime,
                 WrongDoorCount = wrongDoorCount,
@@ -86,7 +91,7 @@ public class MazeManager : MonoBehaviour
         if (door.doorType == MazeDoor.DoorType.Wrong)
         {
             wrongDoorCount++;
-            AnalyticsManager.Record(new W3WrongDoorEvent
+            if (sendAnalytics) AnalyticsManager.Record(new W3WrongDoorEvent
             {
                 RoomName = CurrentRoom != null ? CurrentRoom.name : "none",
                 LeadsToRoom = door.leadsTo != null ? door.leadsTo.name : "same room"
@@ -124,7 +129,7 @@ public class MazeManager : MonoBehaviour
     public void ReportHazardHit(string hazardType)
     {
         hazardHitCount++;
-        AnalyticsManager.Record(new W3HazardHitEvent
+        if (sendAnalytics) AnalyticsManager.Record(new W3HazardHitEvent
         {
             RoomName = CurrentRoom != null ? CurrentRoom.name : "none",
             HazardType = hazardType
@@ -134,7 +139,7 @@ public class MazeManager : MonoBehaviour
     // Called by a dark hand when it catches Ayesha.
     public void ReportAyeshaGrabbed()
     {
-        AnalyticsManager.Record(new W3AyeshaGrabbedEvent
+        if (sendAnalytics) AnalyticsManager.Record(new W3AyeshaGrabbedEvent
         {
             RoomName = CurrentRoom != null ? CurrentRoom.name : "none"
         });
@@ -143,7 +148,7 @@ public class MazeManager : MonoBehaviour
     void EnterRoom(MazeRoom room, bool instant)
     {
         roomsVisited++;
-        AnalyticsManager.Record(new W3RoomEnteredEvent
+        if (sendAnalytics) AnalyticsManager.Record(new W3RoomEnteredEvent
         {
             RoomName = room.name,
             IsLostRoom = room.ayeshaSpot == null,
@@ -202,7 +207,7 @@ public class MazeManager : MonoBehaviour
         small.fontSize = 20;
         small.alignment = TextAnchor.UpperRight;
         small.normal.textColor = new Color(1f, 0.85f, 0.55f);
-        GUI.Label(new Rect(0, 15, Screen.width - 25, 40), "Follow Ayesha.", small);
+        if (showHint) GUI.Label(new Rect(0, 15, Screen.width - 25, 40), "Follow Ayesha.", small);
 
         if (messageTimer > 0f)
         {
