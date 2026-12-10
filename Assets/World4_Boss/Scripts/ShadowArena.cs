@@ -1,0 +1,205 @@
+using TMPro;
+using UnityEngine;
+
+[RequireComponent(typeof(MazeRoom))]
+public sealed class ShadowArena : MonoBehaviour
+{
+    [SerializeField] private PlaceholderPlayer mazeMovement;
+    [SerializeField] private PlayerController combatMovement;
+    [SerializeField] private WeightSystem weight;
+    [SerializeField] private Breathe breathe;
+    [SerializeField] private GameObject weightMeter;
+    [SerializeField] private TMP_Text bossLabel;
+    [SerializeField] private RectTransform bossHealthFill;
+    [SerializeField] private World3Screens screens;
+    [SerializeField] private Sprite memorySprite;
+
+    private static readonly Vector2[] MemoryPositions =
+    {
+        new(-6.5f, -3.03f), new(5.25f, -1.96f), new(6.45f, -3.03f)
+    };
+
+    private MazeRoom room;
+    private Rigidbody2D playerBody;
+    private SaadShadow shadow;
+    private Transform memories;
+    private Sprite square;
+    private bool started;
+    private bool finished;
+
+    private void Start()
+    {
+        room = GetComponent<MazeRoom>();
+        playerBody = combatMovement.GetComponent<Rigidbody2D>();
+        BuildArena();
+    }
+
+    private void LateUpdate()
+    {
+        if (!started && MazeManager.Instance != null && MazeManager.Instance.CurrentRoom == room)
+            BeginFight();
+
+        if (!started || finished || screens.ScreenShowing)
+            return;
+
+        if (playerBody.position.y < transform.position.y - 6f)
+            Retry();
+    }
+
+    private void BeginFight()
+    {
+        started = true;
+        mazeMovement.enabled = false;
+        combatMovement.enabled = true;
+        weight.enabled = true;
+        breathe.enabled = true;
+        weightMeter.SetActive(true);
+        bossLabel.gameObject.SetActive(true);
+        Camera arenaCamera = MazeManager.Instance.cam;
+        arenaCamera.orthographicSize = Mathf.Max(arenaCamera.orthographicSize, 8f / arenaCamera.aspect);
+
+        var playerSprite = combatMovement.GetComponent<SpriteRenderer>();
+        var playerAnimator = combatMovement.GetComponent<Animator>();
+        var playerCollider = combatMovement.GetComponent<BoxCollider2D>();
+
+        var enemy = new GameObject("Saad's Shadow");
+        enemy.transform.SetParent(transform, false);
+        enemy.transform.localPosition = new Vector3(3.7f, -2.56f, 0f);
+        var sprite = enemy.AddComponent<SpriteRenderer>();
+        sprite.sprite = playerSprite.sprite;
+        sprite.sharedMaterial = playerSprite.sharedMaterial;
+        sprite.sortingLayerID = playerSprite.sortingLayerID;
+        sprite.sortingOrder = playerSprite.sortingOrder - 1;
+        var body = enemy.AddComponent<Rigidbody2D>();
+        body.bodyType = RigidbodyType2D.Kinematic;
+        body.interpolation = RigidbodyInterpolation2D.Interpolate;
+        var collider = enemy.AddComponent<BoxCollider2D>();
+        collider.size = playerCollider.size;
+        collider.offset = playerCollider.offset;
+        collider.isTrigger = true;
+        enemy.AddComponent<Animator>().runtimeAnimatorController = playerAnimator.runtimeAnimatorController;
+        var animation = enemy.AddComponent<SaadAnimator>();
+        shadow = enemy.AddComponent<SaadShadow>();
+        shadow.Initialize(this, playerBody, body, sprite, animation);
+        SpawnMemories();
+    }
+
+    internal bool IsPaused => finished || screens.ScreenShowing;
+
+    internal void HitPlayer()
+    {
+        if (weight.IsAtMaximumWeight)
+        {
+            Retry();
+            return;
+        }
+
+        weight.AddHitWeight();
+    }
+
+    internal void UpdateBossLabel(int health, int maxHealth)
+    {
+        bossLabel.SetText("Saad's Shadow  {0}/{1}\nJ / X  Punch during recovery", health, maxHealth);
+        bossHealthFill.localScale = new Vector3((float)health / maxHealth, 1f, 1f);
+    }
+
+    internal void Win()
+    {
+        finished = true;
+        breathe.enabled = false;
+        weight.enabled = false;
+        combatMovement.enabled = false;
+        playerBody.linearVelocity = Vector2.zero;
+        weightMeter.SetActive(false);
+        bossLabel.gameObject.SetActive(false);
+        screens.ShowEnd();
+    }
+
+    private void Retry()
+    {
+        screens.HazardHit();
+        weight.ResetWeight();
+        shadow.ResetFight();
+        memories.gameObject.SetActive(false);
+        Destroy(memories.gameObject);
+        SpawnMemories();
+    }
+
+    private void SpawnMemories()
+    {
+        memories = new GameObject("Teacup memories").transform;
+        memories.SetParent(transform, false);
+        foreach (Vector2 position in MemoryPositions)
+        {
+            var cup = new GameObject("Teacup memory");
+            cup.transform.SetParent(memories, false);
+            cup.transform.localPosition = position;
+            cup.transform.localScale = new Vector3(3f, 3f, 1f);
+            var sprite = cup.AddComponent<SpriteRenderer>();
+            sprite.sprite = memorySprite;
+            sprite.color = new Color(1f, 0.86f, 0.65f);
+            sprite.sortingLayerName = "Decor";
+            sprite.sortingOrder = 10;
+            var collider = cup.AddComponent<CircleCollider2D>();
+            collider.isTrigger = true;
+            collider.radius = 0.18f;
+            cup.AddComponent<MemoryPickup>();
+        }
+    }
+
+    private void BuildArena()
+    {
+        var texture = Texture2D.whiteTexture;
+        square = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f), texture.width);
+
+        var stone = new Color32(37, 33, 53, 255);
+        var edge = new Color32(113, 97, 140, 255);
+        var inset = new Color32(58, 49, 78, 255);
+        Block("Arena floor", new Vector2(-0.15f, -3.76f), new Vector2(13.6f, 0.38f), stone, true);
+        Block("Floor rim", new Vector2(-0.15f, -3.57f), new Vector2(13.6f, 0.08f), edge);
+        Block("Back wall", new Vector2(-0.15f, -0.12f), new Vector2(13.6f, 6.82f),
+            new Color32(23, 20, 36, 255), order: 0, layer: "Background");
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            float x = side * 5.25f;
+            Block("Side ledge", new Vector2(x, -2.62f), new Vector2(1.6f, 0.25f), stone, true);
+            Block("Ledge rim", new Vector2(x, -2.49f), new Vector2(1.6f, 0.07f), edge);
+            Block("Recessed pillar", new Vector2(side * 6.35f, -0.1f), new Vector2(0.5f, 6.7f),
+                inset, order: 1, layer: "Background");
+            Block("Pillar light", new Vector2(side * 6.35f, 1.12f), new Vector2(0.13f, 0.75f),
+                new Color32(171, 128, 111, 255), order: 2, layer: "Background");
+        }
+
+        Block("Shadow alcove", new Vector2(0, -0.25f), new Vector2(3.5f, 5.4f),
+            inset, order: 1, layer: "Background");
+        Block("Alcove recess", new Vector2(0, -0.42f), new Vector2(3.28f, 5.05f),
+            new Color32(16, 15, 27, 255), order: 2, layer: "Background");
+    }
+
+    private void Block(string objectName, Vector2 position, Vector2 size, Color color,
+        bool solid = false, int order = 2, string layer = "Ground")
+    {
+        var block = new GameObject(objectName);
+        block.transform.SetParent(transform, false);
+        block.transform.localPosition = position;
+        block.transform.localScale = new Vector3(size.x, size.y, 1f);
+        var sprite = block.AddComponent<SpriteRenderer>();
+        sprite.sprite = square;
+        sprite.color = color;
+        sprite.sortingLayerName = layer;
+        sprite.sortingOrder = order;
+        if (solid)
+        {
+            block.tag = "Ground";
+            block.AddComponent<BoxCollider2D>().size = Vector2.one;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (square != null)
+            Destroy(square);
+    }
+}

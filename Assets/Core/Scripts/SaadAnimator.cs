@@ -18,6 +18,7 @@ public class SaadAnimator : MonoBehaviour
 
     [Tooltip("Tick this if the drawing in your sprite sheet faces LEFT instead of right.")]
     public bool artFacesLeft = false;
+    public bool DriveFromBody { get; set; } = true;
 
     Animator animator;
     Collider2D col;
@@ -41,7 +42,7 @@ public class SaadAnimator : MonoBehaviour
 
     void Update()
     {
-        if (body == null) return;
+        if (!DriveFromBody || body == null) return;
 
 #if UNITY_6000_0_OR_NEWER
         Vector2 v = body.linearVelocity;
@@ -50,10 +51,17 @@ public class SaadAnimator : MonoBehaviour
 #endif
 
         // A moving platform can carry Saad even when he is standing still.
-        float horizontalSpeed = grayFieldsMovement != null ? grayFieldsMovement.HorizontalMoveSpeed : v.x;
+        float horizontalSpeed = grayFieldsMovement != null && grayFieldsMovement.isActiveAndEnabled
+            ? grayFieldsMovement.HorizontalMoveSpeed
+            : v.x;
+        SetMovement(horizontalSpeed, v.y, IsGrounded());
+    }
+
+    public void SetMovement(float horizontalSpeed, float verticalSpeed, bool grounded)
+    {
         animator.SetFloat("Speed", Mathf.Abs(horizontalSpeed));
-        animator.SetFloat("VerticalSpeed", v.y);
-        animator.SetBool("IsGrounded", IsGrounded());
+        animator.SetFloat("VerticalSpeed", verticalSpeed);
+        animator.SetBool("IsGrounded", grounded);
 
         // Face the direction he's moving under his own control.
         if (sprite != null)

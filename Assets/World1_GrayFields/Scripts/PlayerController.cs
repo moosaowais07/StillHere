@@ -128,6 +128,9 @@ public class PlayerController : MonoBehaviour
 
         foreach (Collider2D enemy in enemies)
         {
+            if (enemy.TryGetComponent<IHittable>(out var target))
+                target.Hit();
+
             FogEnemy fog = enemy.GetComponent<FogEnemy>();
 
             if (fog != null)

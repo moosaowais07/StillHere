@@ -19,6 +19,7 @@ public class PlaceholderPlayer : MonoBehaviour
     Rigidbody2D rb;
     Collider2D col;
     SpriteRenderer sprite;
+    SaadAnimator saadAnimator;
     Color normalColor;
     int facing = 1;
     bool grounded;
@@ -28,6 +29,7 @@ public class PlaceholderPlayer : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         sprite = GetComponent<SpriteRenderer>();
+        saadAnimator = GetComponent<SaadAnimator>();
         if (sprite != null) normalColor = sprite.color;
         rb.freezeRotation = true;
     }
@@ -71,7 +73,10 @@ public class PlaceholderPlayer : MonoBehaviour
             IHittable target = hit.GetComponentInParent<IHittable>();
             if (target != null) target.Hit();
         }
-        if (sprite != null) StartCoroutine(Flash());
+        if (saadAnimator != null)
+            saadAnimator.PlayPunch();
+        else if (sprite != null)
+            StartCoroutine(Flash());
     }
 
     IEnumerator Flash()

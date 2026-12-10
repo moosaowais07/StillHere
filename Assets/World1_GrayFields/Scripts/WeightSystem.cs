@@ -10,6 +10,7 @@ public class WeightSystem : MonoBehaviour
 
     public float speedLossAtMaximumWeight = 3f;
     public float jumpLossAtMaximumWeight = 1f;
+    [SerializeField, Range(1.5f, 10f)] private float jumpForceAtMaximumWeight = 1.5f;
 
     [SerializeField] private RectTransform meterFill;
     [SerializeField] private TMP_Text meterLabel;
@@ -50,7 +51,7 @@ public class WeightSystem : MonoBehaviour
 
         player.jumpForce = Mathf.Lerp(
             10f,
-            1.5f,
+            jumpForceAtMaximumWeight,
             progress
         );
     }

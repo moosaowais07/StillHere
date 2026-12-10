@@ -7,6 +7,8 @@ public class Breathe : MonoBehaviour
     public static bool everUnlocked;
     public float slowScale = 0.5f;
     public float calmPerSecond = 0.25f;
+    [SerializeField] private bool unlockedOnStart;
+    [SerializeField] private World3Screens pauseScreens;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() { everUnlocked = false; }
@@ -18,12 +20,18 @@ public class Breathe : MonoBehaviour
     {
         panicMeter = GetComponent<PanicMeter>();
         normalFixedDelta = Time.fixedDeltaTime;
-        unlocked = everUnlocked;
+        unlocked = unlockedOnStart || everUnlocked;
     }
 
     void Update()
     {
-        bool holding = unlocked && Keyboard.current.lKey.isPressed;
+        if (pauseScreens != null && pauseScreens.ScreenShowing)
+        {
+            Time.fixedDeltaTime = normalFixedDelta;
+            return;
+        }
+
+        bool holding = unlocked && Keyboard.current != null && Keyboard.current.lKey.isPressed;
 
         if (holding)
         {
@@ -40,7 +48,9 @@ public class Breathe : MonoBehaviour
 
     void OnDisable()
     {
-        Time.timeScale = 1f;
-        Time.fixedDeltaTime = normalFixedDelta;
+        if (pauseScreens == null || !pauseScreens.ScreenShowing)
+            Time.timeScale = 1f;
+        if (normalFixedDelta > 0f)
+            Time.fixedDeltaTime = normalFixedDelta;
     }
 }
