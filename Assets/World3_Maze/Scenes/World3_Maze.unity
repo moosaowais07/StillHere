@@ -21589,10 +21589,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: World 3 Complete
+  m_text: 'World 3 Complete\n\nYou were never as alone as it felt. Reach out.'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 9ad269c99dcf42b7aedefd83dd5a7b9d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edd6e8e3feb52c44919c4a00a822d3a, type: 2}
+  m_sharedMaterial: {fileID: 9125236146606083935, guid: 6edd6e8e3feb52c44919c4a00a822d3a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

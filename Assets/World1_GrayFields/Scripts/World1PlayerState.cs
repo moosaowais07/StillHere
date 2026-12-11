@@ -10,6 +10,7 @@ namespace GrayFields
         [SerializeField] private CanvasGroup introScreen;
         [SerializeField] private Transform titleCard;
         [SerializeField] private GameObject notYetScreen;
+        [SerializeField] private CanvasGroup completeScreen;
 
         private WeightSystem weight;
         private PlayerController movement;
@@ -144,7 +145,24 @@ namespace GrayFields
                 body.simulated = false;
             }
 
-            StartCoroutine(LoadRoadHome());
+            StartCoroutine(ShowCompleteAndLoadRoadHome());
+        }
+
+        private IEnumerator ShowCompleteAndLoadRoadHome()
+        {
+            if (completeScreen != null)
+            {
+                completeScreen.gameObject.SetActive(true);
+                completeScreen.alpha = 0f;
+                for (float elapsed = 0f; elapsed < 1.5f; elapsed += Time.unscaledDeltaTime)
+                {
+                    completeScreen.alpha = elapsed / 1.5f;
+                    yield return null;
+                }
+                completeScreen.alpha = 1f;
+            }
+
+            yield return LoadRoadHome();
         }
 
         private IEnumerator LoadRoadHome()

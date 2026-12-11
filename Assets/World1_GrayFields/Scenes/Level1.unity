@@ -1045,6 +1045,7 @@ MonoBehaviour:
   introScreen: {fileID: 2200000402}
   titleCard: {fileID: 2200000406}
   notYetScreen: {fileID: 2200000254}
+  completeScreen: {fileID: 2200000270}
 --- !u!114 &460155632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1423,7 +1424,6 @@ MonoBehaviour:
   verticalDistance: 1.5
   rainInterval: 2
   activationDistance: 12
-  completeScreen: {fileID: 2200000262}
   particleMaterial: {fileID: 2100000, guid: 9d1a51ddbd064dc4bd95e99f99c847f1, type: 2}
 --- !u!50 &637377596
 Rigidbody2D:
@@ -2178,7 +2178,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6eae1ad969ec234385668836b6df833, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
-  completeScreen: {fileID: 2200000262}
   fadeScreen: {fileID: 1732367731}
   fadeTime: 1.5
 --- !u!4 &1106157637
@@ -11159,6 +11158,7 @@ GameObject:
   - component: {fileID: 2200000263}
   - component: {fileID: 2200000265}
   - component: {fileID: 2200000264}
+  - component: {fileID: 2200000270}
   m_Layer: 5
   m_Name: World 1 Complete Screen
   m_TagString: Untagged
@@ -11224,6 +11224,14 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2200000262}
   m_CullTransparentMesh: 1
+--- !u!225 &2200000270
+CanvasGroup:
+  m_GameObject: {fileID: 2200000262}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &2200000266
 GameObject:
   m_ObjectHideFlags: 0
@@ -11281,10 +11289,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: World 1 Completed
+  m_text: 'World 1 Complete\n\nYou were never as alone as it felt. Reach out.'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 9ad269c99dcf42b7aedefd83dd5a7b9d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edd6e8e3feb52c44919c4a00a822d3a, type: 2}
+  m_sharedMaterial: {fileID: 9125236146606083935, guid: 6edd6e8e3feb52c44919c4a00a822d3a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

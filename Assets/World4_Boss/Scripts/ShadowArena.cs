@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ public sealed class ShadowArena : MonoBehaviour
 {
     [SerializeField] private PlaceholderPlayer mazeMovement;
     [SerializeField] private PlayerController combatMovement;
+    [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private OrbitHealth orbitHealth;
+    [SerializeField] private World4Lives lives;
     [SerializeField] private WeightSystem weight;
     [SerializeField] private Breathe breathe;
     [SerializeField] private GameObject weightMeter;
@@ -16,7 +20,7 @@ public sealed class ShadowArena : MonoBehaviour
 
     private static readonly Vector2[] MemoryPositions =
     {
-        new(-6.5f, -3.03f), new(5.25f, -1.96f), new(6.45f, -3.03f)
+        new(-5.25f, -2.35f), new(5.25f, -2.35f), new(0f, -1.48f)
     };
 
     private MazeRoom room;
@@ -26,11 +30,14 @@ public sealed class ShadowArena : MonoBehaviour
     private Sprite square;
     private bool started;
     private bool finished;
+    private Vector2 arenaStartPosition;
+    private Coroutine stunRoutine;
 
     private void Start()
     {
         room = GetComponent<MazeRoom>();
         playerBody = combatMovement.GetComponent<Rigidbody2D>();
+        arenaStartPosition = playerBody.position;
         BuildArena();
     }
 
@@ -51,6 +58,10 @@ public sealed class ShadowArena : MonoBehaviour
         started = true;
         mazeMovement.enabled = false;
         combatMovement.enabled = true;
+        playerHealth.enabled = true;
+        orbitHealth.enabled = true;
+        lives.enabled = true;
+        lives.Begin();
         weight.enabled = true;
         breathe.enabled = true;
         weightMeter.SetActive(true);
@@ -88,6 +99,8 @@ public sealed class ShadowArena : MonoBehaviour
 
     internal void HitPlayer()
     {
+        lives.TakeHit();
+
         if (weight.IsAtMaximumWeight)
         {
             Retry();
@@ -95,6 +108,22 @@ public sealed class ShadowArena : MonoBehaviour
         }
 
         weight.AddHitWeight();
+        if (!finished && !screens.ScreenShowing)
+        {
+            if (stunRoutine != null)
+                StopCoroutine(stunRoutine);
+            stunRoutine = StartCoroutine(StunPlayer());
+        }
+    }
+
+    private IEnumerator StunPlayer()
+    {
+        combatMovement.enabled = false;
+        playerBody.linearVelocity = Vector2.zero;
+        yield return new WaitForSecondsRealtime(0.6f);
+        if (!finished && !screens.ScreenShowing)
+            combatMovement.enabled = true;
+        stunRoutine = null;
     }
 
     internal void UpdateBossLabel(int health, int maxHealth)
@@ -107,6 +136,9 @@ public sealed class ShadowArena : MonoBehaviour
     {
         finished = true;
         breathe.enabled = false;
+        playerHealth.enabled = false;
+        orbitHealth.enabled = false;
+        lives.enabled = false;
         weight.enabled = false;
         combatMovement.enabled = false;
         playerBody.linearVelocity = Vector2.zero;
@@ -123,6 +155,14 @@ public sealed class ShadowArena : MonoBehaviour
         memories.gameObject.SetActive(false);
         Destroy(memories.gameObject);
         SpawnMemories();
+    }
+
+    internal void RespawnAfterLifeLost()
+    {
+        playerBody.position = arenaStartPosition;
+        playerBody.linearVelocity = Vector2.zero;
+        weight.ResetWeight();
+        shadow.ResetFight();
     }
 
     private void SpawnMemories()
@@ -165,7 +205,6 @@ public sealed class ShadowArena : MonoBehaviour
         {
             float x = side * 5.25f;
             Block("Side ledge", new Vector2(x, -2.62f), new Vector2(1.6f, 0.25f), stone, true);
-            Block("Ledge rim", new Vector2(x, -2.49f), new Vector2(1.6f, 0.07f), edge);
             Block("Recessed pillar", new Vector2(side * 6.35f, -0.1f), new Vector2(0.5f, 6.7f),
                 inset, order: 1, layer: "Background");
             Block("Pillar light", new Vector2(side * 6.35f, 1.12f), new Vector2(0.13f, 0.75f),

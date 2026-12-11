@@ -1019,7 +1019,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cdb0fcc4d42aef94aa2d2671edd3b47c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 5
   jumpForce: 3
@@ -1038,7 +1038,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 48cd0549d9616f94e8c026f836fa70d7, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightSystem
   timeToReachMaximumWeight: 150
   weightIncreaseRate: 0.65
@@ -6893,6 +6893,10 @@ GameObject:
   - component: {fileID: 460155630}
   - component: {fileID: 460155633}
   - component: {fileID: 2200000538}
+  - component: {fileID: 2200000539}
+  - component: {fileID: 2200000540}
+  - component: {fileID: 2200000541}
+  - component: {fileID: 2200000542}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -9034,7 +9038,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.055, g: 0.063, b: 0.09, a: 0.94}
@@ -9110,7 +9114,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.26, g: 0.28, b: 0.35, a: 1}
@@ -9185,7 +9189,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.75, g: 0.77, b: 0.96, a: 1}
@@ -9260,7 +9264,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9398,7 +9402,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9498,10 +9502,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24cb21d857f746a9992f6b9d0ec3f908, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadowArena
   mazeMovement: {fileID: 1355123344}
   combatMovement: {fileID: 460155630}
+  playerHealth: {fileID: 2200000539}
+  orbitHealth: {fileID: 2200000540}
+  lives: {fileID: 2200000541}
   weight: {fileID: 460155633}
   breathe: {fileID: 2200000538}
   weightMeter: {fileID: 2200000500}
@@ -9557,7 +9564,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.16, g: 0.12, b: 0.21, a: 1}
@@ -9632,7 +9639,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.76, g: 0.48, b: 0.79, a: 1}
@@ -9660,6 +9667,88 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2200000534}
   m_CullTransparentMesh: 1
+--- !u!114 &2200000538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355123343}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ffb4f3f03ce73a4d834d29e976ab734, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Breathe
+  unlocked: 0
+  slowScale: 0.5
+  calmPerSecond: 0.25
+  unlockedOnStart: 1
+  pauseScreens: {fileID: 1307072213}
+--- !u!114 &2200000539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355123343}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20bc81dfd7695e14c81543a0583789fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxOrbs: 4
+  currentOrbs: 0
+  invincibleTime: 1
+  failScreenTime: 2
+  failScreen: {fileID: 0}
+  releasedOrbPrefab: {fileID: 772195982314196334, guid: e4120f9b0959ae440b3e2a1050628aed, type: 3}
+  fallLimit: -12
+--- !u!114 &2200000540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355123343}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2521606347362e45908a0a9b610449b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrbitHealth
+  orbPrefab: {fileID: 772195982314196334, guid: 2da0e6e9e677a2c489f174331d95df53, type: 3}
+  releasedOrbPrefab: {fileID: 772195982314196334, guid: e4120f9b0959ae440b3e2a1050628aed, type: 3}
+  radius: 1.1
+  speed: 90
+  squash: 0.7
+--- !u!114 &2200000541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355123343}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f847d92ac3f4a85b7ed8d2e4e6b0c31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::World4Lives
+  health: {fileID: 2200000539}
+  arena: {fileID: 2200000524}
+  screens: {fileID: 1307072213}
+  invincibleTime: 1
+--- !u!114 &2200000542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355123343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1d1c1a0b8b4aa2b90a4d8f3eaa46c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::World4IntroOnce
+  screens: {fileID: 1307072213}
 --- !u!1001 &6411056900981103230
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9710,7 +9799,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1693001851770528273, guid: 4be85d29e87c5d34ab88cfd8a928b296, type: 3}
       propertyPath: leadsTo
-      value:
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8867885458208863284, guid: 4be85d29e87c5d34ab88cfd8a928b296, type: 3}
       propertyPath: m_Name
@@ -9726,23 +9815,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 590844795710503204, guid: 4be85d29e87c5d34ab88cfd8a928b296, type: 3}
   m_PrefabInstance: {fileID: 6411056900981103230}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2200000538
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1355123343}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ffb4f3f03ce73a4d834d29e976ab734, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Breathe
-  unlocked: 0
-  slowScale: 0.5
-  calmPerSecond: 0.25
-  unlockedOnStart: 1
-  pauseScreens: {fileID: 1307072213}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

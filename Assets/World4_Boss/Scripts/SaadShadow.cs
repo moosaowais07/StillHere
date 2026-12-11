@@ -21,6 +21,11 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
     private int facing;
     private float timeRemaining;
     private float hitCooldown;
+    private float jumpCooldown;
+    private float jumpTime;
+    private float jumpDuration;
+    private float jumpStartY;
+    private float jumpHeight;
 
     public void Initialize(ShadowArena encounter, Rigidbody2D target, Rigidbody2D shadowBody,
         SpriteRenderer shadowSprite, SaadAnimator shadowAnimation)
@@ -42,6 +47,8 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
         facing = -1;
         body.linearVelocity = Vector2.zero;
         body.position = spawn;
+        jumpCooldown = 1.2f;
+        jumpTime = 0f;
         sprite.flipX = true;
         SetPhase(Phase.Recover, 0.8f, RecoveryColor);
         arena.UpdateBossLabel(health, MaxHealth);
@@ -54,7 +61,9 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
 
         timeRemaining -= Time.fixedDeltaTime;
         hitCooldown -= Time.fixedDeltaTime;
+        jumpCooldown -= Time.fixedDeltaTime;
         Vector2 offset = player.position - body.position;
+        UpdateJump();
         switch (phase)
         {
             case Phase.Approach:
@@ -85,16 +94,50 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
             return;
         }
 
-        float speed = health <= MaxHealth / 2 ? 3.6f : 2.6f;
+        float speed = health <= MaxHealth / 2 ? 4.1f : 2.9f;
         float x = body.position.x + facing * speed * Time.fixedDeltaTime;
         x = Mathf.Clamp(x, arena.transform.position.x - 6f, arena.transform.position.x + 6f);
         animationDriver.SetMovement((x - body.position.x) / Time.fixedDeltaTime, 0f, true);
-        body.MovePosition(new Vector2(x, spawn.y));
+        if (jumpTime <= 0f && jumpCooldown <= 0f &&
+            (Mathf.Abs(offset.y) > 0.55f || Random.value < 0.018f))
+            StartJump();
+
+        body.MovePosition(new Vector2(x, body.position.y));
+    }
+
+    private void StartJump()
+    {
+        jumpTime = 0.0001f;
+        jumpDuration = 0.7f;
+        jumpStartY = body.position.y;
+        jumpHeight = 1.15f;
+        jumpCooldown = Random.Range(1.4f, 2.5f);
+    }
+
+    private void UpdateJump()
+    {
+        if (jumpTime <= 0f)
+            return;
+
+        jumpTime += Time.fixedDeltaTime;
+        float progress = Mathf.Clamp01(jumpTime / jumpDuration);
+        float y = jumpStartY + Mathf.Sin(progress * Mathf.PI) * jumpHeight;
+        body.MovePosition(new Vector2(body.position.x, y));
+        if (progress >= 1f)
+        {
+            jumpTime = 0f;
+            body.MovePosition(new Vector2(body.position.x, spawn.y));
+        }
     }
 
     private void Strike(Vector2 offset)
     {
         SetPhase(Phase.Recover, 0.85f, RecoveryColor);
+
+        float retreat = Random.Range(0.65f, 1.25f);
+        float retreatX = Mathf.Clamp(body.position.x - facing * retreat,
+            arena.transform.position.x - 6f, arena.transform.position.x + 6f);
+        body.position = new Vector2(retreatX, body.position.y);
 
         float distanceAhead = offset.x * facing;
         if (distanceAhead >= -0.15f && distanceAhead <= PunchReach && Mathf.Abs(offset.y) < 0.95f)
@@ -116,6 +159,9 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
 
         health--;
         hitCooldown = 0.35f;
+        float retreatX = Mathf.Clamp(body.position.x - facing * 0.75f,
+            arena.transform.position.x - 6f, arena.transform.position.x + 6f);
+        body.position = new Vector2(retreatX, body.position.y);
         arena.UpdateBossLabel(health, MaxHealth);
         if (health == 0)
         {

@@ -25,6 +25,12 @@ public class Breathe : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.IsPaused)
+        {
+            Time.timeScale = 0f;
+            return;
+        }
+
         if (pauseScreens != null && pauseScreens.ScreenShowing)
         {
             Time.fixedDeltaTime = normalFixedDelta;
