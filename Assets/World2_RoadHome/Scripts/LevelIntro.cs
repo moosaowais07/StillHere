@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class LevelIntro : MonoBehaviour
 {
-    public CanvasGroup introScreen;
+    public CanvasGroup IntroScreen;
     public GameObject titleCard;
     public PlayerMovement movement;
     public CarSpawner spawner;
@@ -55,7 +55,7 @@ public class LevelIntro : MonoBehaviour
                 a.SetFloat("Speed", 0f);
             }
         }
-        introScreen.alpha = 1f;
+        IntroScreen.alpha = 1f;
 
         Transform card = titleCard != null ? titleCard.transform : null;
         if (titleGroup != null) titleGroup.alpha = 0f;
@@ -80,10 +80,10 @@ public class LevelIntro : MonoBehaviour
         while (t < fade)
         {
             t += Time.unscaledDeltaTime;
-            introScreen.alpha = 1f - Mathf.Clamp01(t / fade);
+            IntroScreen.alpha = 1f - Mathf.Clamp01(t / fade);
             yield return null;
         }
-        introScreen.alpha = 0f;
+        IntroScreen.alpha = 0f;
 
         if (movement != null) movement.enabled = true;
         if (spawner != null) spawner.enabled = true;

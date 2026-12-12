@@ -10,7 +10,10 @@ namespace GrayFields
         [SerializeField] private CanvasGroup introScreen;
         [SerializeField] private Transform titleCard;
         [SerializeField] private GameObject notYetScreen;
-        [SerializeField] private CanvasGroup completeScreen;
+
+        [Header("End screen")]
+        [SerializeField] private CanvasGroup endScreen;
+        [SerializeField] private float endFadeTime = 1.5f;
 
         private WeightSystem weight;
         private PlayerController movement;
@@ -25,6 +28,9 @@ namespace GrayFields
             weight = GetComponent<WeightSystem>();
             movement = GetComponent<PlayerController>();
             body = GetComponent<Rigidbody2D>();
+
+            if (endScreen != null)
+                endScreen.gameObject.SetActive(false); // hidden until the world is complete
         }
 
         private IEnumerator Start()
@@ -145,21 +151,22 @@ namespace GrayFields
                 body.simulated = false;
             }
 
-            StartCoroutine(ShowCompleteAndLoadRoadHome());
+            StartCoroutine(ShowEndThenLoad());
         }
 
-        private IEnumerator ShowCompleteAndLoadRoadHome()
+        // Fades in the end screen, then LoadRoadHome waits 3 seconds and loads World 2.
+        private IEnumerator ShowEndThenLoad()
         {
-            if (completeScreen != null)
+            if (endScreen != null)
             {
-                completeScreen.gameObject.SetActive(true);
-                completeScreen.alpha = 0f;
-                for (float elapsed = 0f; elapsed < 1.5f; elapsed += Time.unscaledDeltaTime)
+                endScreen.gameObject.SetActive(true);
+                endScreen.alpha = 0f;
+                for (float elapsed = 0f; elapsed < endFadeTime; elapsed += Time.unscaledDeltaTime)
                 {
-                    completeScreen.alpha = elapsed / 1.5f;
+                    endScreen.alpha = elapsed / endFadeTime;
                     yield return null;
                 }
-                completeScreen.alpha = 1f;
+                endScreen.alpha = 1f;
             }
 
             yield return LoadRoadHome();
