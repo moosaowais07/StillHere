@@ -4,19 +4,42 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
+// Pause menu for every world (press Esc). It creates itself after the first scene loads,
+// so it doesn't need to be placed in any scene. It's a singleton and survives between scenes.
+//
+// If there is a prefab called "PauseScreen" inside a folder named "Resources",
+// that prefab is used, so the pause screen can match the other screens (same font and colours).
+// The prefab needs buttons named exactly "Resume", "Restart" and "MainMenu",
+// and can have a child called "Pause Panel" (the part that is shown and hidden).
+// If there is no prefab, a simple pause screen is built in code like before.
 public sealed class PauseMenu : MonoBehaviour
 {
     public static bool IsPaused { get; private set; }
+    private const string MenuSceneName = "MainMenu";
     private static PauseMenu instance;
     private GameObject panel;
     private bool paused;
 
+    // Runs once when the game starts. If the game starts on the main menu, the pause menu
+    // is created later, as soon as the first world loads.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
     {
-        if (SceneManager.GetActiveScene().name == "MainMenu")
+        SceneManager.sceneLoaded -= InstallWhenWorldLoads;
+        SceneManager.sceneLoaded += InstallWhenWorldLoads;
+        TryInstall(SceneManager.GetActiveScene());
+    }
+
+    private static void InstallWhenWorldLoads(Scene scene, LoadSceneMode mode)
+    {
+        TryInstall(scene);
+    }
+
+    private static void TryInstall(Scene scene)
+    {
+        if (scene.name == MenuSceneName)
             return;
-        if (FindFirstObjectByType<PauseMenu>() == null)
+        if (instance == null && FindFirstObjectByType<PauseMenu>() == null)
             new GameObject("Pause Menu").AddComponent<PauseMenu>();
     }
 
@@ -25,7 +48,10 @@ public sealed class PauseMenu : MonoBehaviour
         if (instance != null && instance != this) { Destroy(gameObject); return; }
         instance = this;
         DontDestroyOnLoad(gameObject);
-        BuildUi();
+
+        if (!BuildFromPrefab())
+            BuildUi();
+
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -42,12 +68,22 @@ public sealed class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         if (panel != null)
             panel.SetActive(false);
+
+        EnsureEventSystem(); // a new world might not have one, and buttons need it
     }
 
     private void Update()
     {
+        // No pausing on the main menu.
+        if (SceneManager.GetActiveScene().name == MenuSceneName)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Escape))
             SetPaused(!paused);
+
+        // Keep the game frozen while paused, even if another script tries to unfreeze it.
+        if (paused)
+            Time.timeScale = 0f;
     }
 
     private void SetPaused(bool value)
@@ -55,8 +91,79 @@ public sealed class PauseMenu : MonoBehaviour
         paused = value;
         IsPaused = paused;
         panel.SetActive(paused);
-        Time.timeScale = paused ? 0f : 1f;
+
+        if (paused)
+        {
+            EnsureEventSystem();
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            // If an intro, "Not yet" or end screen is still showing, stay frozen; otherwise carry on.
+            bool screenShowing = World3Screens.Instance != null && World3Screens.Instance.ScreenShowing;
+            Time.timeScale = screenShowing ? 0f : 1f;
+        }
     }
+
+    // ---------- Pause screen from the prefab (matches the other screens) ----------
+
+    private bool BuildFromPrefab()
+    {
+        GameObject prefab = Resources.Load<GameObject>("PauseScreen");
+        if (prefab == null)
+            return false;
+
+        EnsureEventSystem();
+        GameObject ui = Instantiate(prefab, transform);
+        ui.name = "PauseScreen";
+
+        // Always draw (and take clicks) on top of every other screen.
+        Canvas canvas = ui.GetComponentInChildren<Canvas>(true);
+        if (canvas != null)
+        {
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 1000;
+            if (canvas.GetComponent<GraphicRaycaster>() == null)
+                canvas.gameObject.AddComponent<GraphicRaycaster>();
+        }
+
+        Transform panelTransform = FindChild(ui.transform, "Pause Panel");
+        panel = panelTransform != null ? panelTransform.gameObject : ui;
+
+        HookButton(ui.transform, "Resume", () => SetPaused(false));
+        HookButton(ui.transform, "Restart", RestartLevel);
+        HookButton(ui.transform, "MainMenu", ReturnToMenu);
+
+        panel.SetActive(false);
+        return true;
+    }
+
+    private static void HookButton(Transform root, string buttonName, UnityEngine.Events.UnityAction action)
+    {
+        Transform t = FindChild(root, buttonName);
+        Button button = t != null ? t.GetComponent<Button>() : null;
+        if (button == null)
+        {
+            Debug.LogWarning($"PauseMenu: the PauseScreen prefab has no button called '{buttonName}'.");
+            return;
+        }
+        button.onClick.AddListener(action);
+    }
+
+    private static Transform FindChild(Transform parent, string childName)
+    {
+        foreach (Transform child in parent)
+        {
+            if (child.name == childName)
+                return child;
+            Transform found = FindChild(child, childName);
+            if (found != null)
+                return found;
+        }
+        return null;
+    }
+
+    // ---------- Simple pause screen built in code (used if there is no prefab) ----------
 
     private void BuildUi()
     {
@@ -85,7 +192,7 @@ public sealed class PauseMenu : MonoBehaviour
 
     private static void EnsureEventSystem()
     {
-        if (EventSystem.current != null)
+        if (EventSystem.current != null || FindFirstObjectByType<EventSystem>() != null)
             return;
         var go = new GameObject("EventSystem");
         go.AddComponent<EventSystem>();
@@ -115,5 +222,5 @@ public sealed class PauseMenu : MonoBehaviour
     }
 
     private static void RestartLevel() { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); }
-    private static void ReturnToMenu() { Time.timeScale = 1f; SceneManager.LoadScene("MainMenu"); }
+    private static void ReturnToMenu() { Time.timeScale = 1f; SceneManager.LoadScene(MenuSceneName); }
 }

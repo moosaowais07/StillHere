@@ -1,41 +1,107 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
 
-public sealed class MainMenu : MonoBehaviour
+// The main menu. Put this on the Canvas in the MainMenu scene and connect the buttons to
+// Play, ShowCredits, HideCredits and Quit (in each Button's On Click list).
+public class MainMenu : MonoBehaviour
 {
-    private void Start()
-    {
-        if (Camera.main == null)
-        {
-            var cameraObject = new GameObject("Main Menu Camera");
-            var camera = cameraObject.AddComponent<Camera>();
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(0.02f, 0.02f, 0.06f, 1f);
-            cameraObject.tag = "MainCamera";
-        }
+    [Tooltip("The exact name of World 1's scene.")]
+    public string firstSceneName = "";
 
-        if (EventSystem.current == null)
+    [Header("Credits")]
+    public GameObject creditsPanel;
+    [Tooltip("The text inside the credits scroll area.")]
+    public TMP_Text creditsText;
+    [Tooltip("Drag Credits.txt here. It must be somewhere inside the Assets folder.")]
+    public TextAsset creditsFile;
+    [Tooltip("The Scroll View, so the credits always open at the top.")]
+    public ScrollRect creditsScroll;
+
+    [Header("Fade to black when Play is pressed (optional)")]
+    public CanvasGroup fadeToBlack;
+    public float fadeTime = 1f;
+
+    bool starting;
+
+    void Start()
+    {
+        Time.timeScale = 1f; // in case we came back from a paused game
+
+        if (creditsPanel != null)
+            creditsPanel.SetActive(false);
+
+        if (creditsText != null && creditsFile != null)
+            creditsText.text = creditsFile.text;
+
+        if (fadeToBlack != null)
         {
-            var eventSystem = new GameObject("EventSystem");
-            eventSystem.AddComponent<EventSystem>();
-            eventSystem.AddComponent<StandaloneInputModule>();
+            fadeToBlack.alpha = 0f;
+            fadeToBlack.blocksRaycasts = false;
         }
-        var canvasObject = new GameObject("Main Menu Canvas");
-        var canvas = canvasObject.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvasObject.AddComponent<CanvasScaler>(); canvasObject.AddComponent<GraphicRaycaster>();
-        var background = new GameObject("Background"); background.transform.SetParent(canvasObject.transform, false);
-        var image = background.AddComponent<Image>(); image.color = new Color(0.02f, 0.02f, 0.06f, 1f);
-        var bgRect = background.GetComponent<RectTransform>(); bgRect.anchorMin = Vector2.zero; bgRect.anchorMax = Vector2.one; bgRect.offsetMin = bgRect.offsetMax = Vector2.zero;
-        AddText(canvasObject.transform, "STILL HERE", 64, new Vector2(0, 170));
-        AddButton(canvasObject.transform, "Start Game", new Vector2(0, 20), () => SceneManager.LoadScene("Level1"));
-        AddButton(canvasObject.transform, "Quit", new Vector2(0, -70), Application.Quit);
     }
 
-    private static void AddText(Transform parent, string value, int size, Vector2 position)
-    { var go = new GameObject(value); go.transform.SetParent(parent, false); var t = go.AddComponent<TextMeshProUGUI>(); t.text = value; t.fontSize = size; t.alignment = TextAlignmentOptions.Center; t.color = new Color(0.7f,0.68f,0.9f,1); var r=go.GetComponent<RectTransform>(); r.sizeDelta=new Vector2(700,90); r.anchoredPosition=position; }
-    private static void AddButton(Transform parent, string label, Vector2 position, UnityEngine.Events.UnityAction action)
-    { var go=new GameObject(label); go.transform.SetParent(parent,false); var image=go.AddComponent<Image>(); image.color=new Color(0.16f,0.14f,0.25f,1); var b=go.AddComponent<Button>(); b.onClick.AddListener(action); var r=go.GetComponent<RectTransform>(); r.sizeDelta=new Vector2(360,64); r.anchoredPosition=position; AddText(go.transform,label,28,Vector2.zero); }
+    void Update()
+    {
+        // Esc closes the credits.
+        if (creditsPanel != null && creditsPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+            HideCredits();
+    }
+
+    public void Play()
+    {
+        if (starting) return;
+        starting = true;
+        StartCoroutine(StartGame());
+    }
+
+    IEnumerator StartGame()
+    {
+        if (fadeToBlack != null)
+        {
+            fadeToBlack.blocksRaycasts = true;
+            for (float t = 0f; t < fadeTime; t += Time.unscaledDeltaTime)
+            {
+                fadeToBlack.alpha = t / fadeTime;
+                yield return null;
+            }
+            fadeToBlack.alpha = 1f;
+        }
+
+        if (string.IsNullOrEmpty(firstSceneName))
+        {
+            Debug.LogError("MainMenu: type World 1's scene name into First Scene Name.");
+            starting = false;
+            yield break;
+        }
+
+        SceneManager.LoadScene(firstSceneName);
+    }
+
+    public void ShowCredits()
+    {
+        if (creditsPanel != null) creditsPanel.SetActive(true);
+
+        // Jump back to the top of the credits.
+        if (creditsScroll != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            creditsScroll.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    public void HideCredits()
+    {
+        if (creditsPanel != null) creditsPanel.SetActive(false);
+    }
+
+    public void Quit()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false; // so Quit also works when testing in Unity
+#endif
+    }
 }

@@ -6429,6 +6429,7 @@ MonoBehaviour:
   waitBetween: 2
   startDelay: 1
   hitBox: {fileID: 603628154}
+  fireSound: Arrow
 --- !u!114 &603628153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10825,6 +10826,7 @@ MonoBehaviour:
   waitBetween: 1.5
   startDelay: 0
   hitBox: {fileID: 1282417694}
+  fireSound: 
 --- !u!114 &1282417693
 MonoBehaviour:
   m_ObjectHideFlags: 0
