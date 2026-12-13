@@ -25,6 +25,8 @@ public sealed class World4Lives : MonoBehaviour
         if (resetting || Time.unscaledTime < invincibleUntil)
             return;
 
+        AudioManager.Play("Hurt"); // only plays when the hit actually counts
+
         invincibleUntil = Time.unscaledTime + invincibleTime;
         health.currentOrbs = Mathf.Max(0, health.currentOrbs - 1);
         if (health.currentOrbs == 0)

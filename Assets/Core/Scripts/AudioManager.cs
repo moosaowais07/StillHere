@@ -23,6 +23,8 @@ public class AudioManager : MonoBehaviour
         public string sceneName;
         public AudioClip music;
         [Range(0f, 1f)] public float volume = 0.6f;
+        [Tooltip("Second to start the track from (and to go back to when it ends). 161 = 2:41.")]
+        public float startTime = 0f;
     }
 
     [System.Serializable]
@@ -55,6 +57,7 @@ public class AudioManager : MonoBehaviour
     AudioSource musicA, musicB;      // two music players so one can fade into the other
     AudioSource activeMusic;
     float activeMusicVolume;
+    float activeMusicStart;   // where the current track starts and loops back to
     Coroutine musicFade;
 
     AudioSource[] sfxPool;
@@ -93,8 +96,9 @@ public class AudioManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        musicA = MakeSource(true);
-        musicB = MakeSource(true);
+        // Music doesn't use Unity's own looping, so tracks can loop back to their start time.
+        musicA = MakeSource(false);
+        musicB = MakeSource(false);
         activeMusic = musicA;
 
         sfxPool = new AudioSource[SfxChannels];
@@ -144,6 +148,14 @@ public class AudioManager : MonoBehaviour
         if (musicFade == null && activeMusic.isPlaying)
             activeMusic.volume = MusicTarget();
 
+        // When a track finishes, start it again from its start time.
+        if (musicFade == null && activeMusic.clip != null && !activeMusic.isPlaying)
+        {
+            activeMusic.time = SafeStart(activeMusic.clip, activeMusicStart);
+            activeMusic.volume = MusicTarget();
+            activeMusic.Play();
+        }
+
         foreach (var pair in loops)
         {
             if (pair.Value != null)
@@ -159,23 +171,24 @@ public class AudioManager : MonoBehaviour
         {
             if (m != null && m.sceneName == sceneName)
             {
-                PlayMusic(m.music, m.volume);
+                PlayMusic(m.music, m.volume, m.startTime);
                 return;
             }
         }
+        Debug.Log($"AudioManager: no music set for scene '{sceneName}'. Check the Scene Name in Scene Music.");
         PlayMusic(null, 0f); // no music set for this scene, so fade out
     }
 
-    public void PlayMusic(AudioClip clip, float volume = 0.6f)
+    public void PlayMusic(AudioClip clip, float volume = 0.6f, float startTime = 0f)
     {
         if (clip != null && activeMusic.clip == clip && activeMusic.isPlaying)
             return; // already playing this track
 
         if (musicFade != null) StopCoroutine(musicFade);
-        musicFade = StartCoroutine(FadeMusic(clip, volume));
+        musicFade = StartCoroutine(FadeMusic(clip, volume, startTime));
     }
 
-    IEnumerator FadeMusic(AudioClip clip, float volume)
+    IEnumerator FadeMusic(AudioClip clip, float volume, float startTime)
     {
         AudioSource from = activeMusic;
         AudioSource to = activeMusic == musicA ? musicB : musicA;
@@ -183,11 +196,17 @@ public class AudioManager : MonoBehaviour
 
         activeMusic = to;
         activeMusicVolume = volume;
+        activeMusicStart = startTime;
         if (clip != null)
         {
             to.clip = clip;
             to.volume = 0f;
             to.Play();
+            to.time = SafeStart(clip, startTime);
+        }
+        else
+        {
+            to.clip = null; // no music here, so nothing restarts it
         }
 
         // Unscaled time, so the fade still works while the game is paused by a screen.
@@ -203,6 +222,11 @@ public class AudioManager : MonoBehaviour
         from.volume = 0f;
         if (clip != null) to.volume = MusicTarget();
         musicFade = null;
+    }
+
+    float SafeStart(AudioClip clip, float startTime)
+    {
+        return Mathf.Clamp(startTime, 0f, Mathf.Max(0f, clip.length - 0.5f));
     }
 
     float MusicTarget()

@@ -58,11 +58,17 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeHit()
     {
-        AudioManager.Play("Hurt");
         if (dead || Time.time < invincibleUntil) return;
+
+        AudioManager.Play("Hurt"); // only plays when the hit actually counts
 
         currentOrbs--;
         invincibleUntil = Time.time + invincibleTime;
+
+        if (releasedOrbPrefab != null)
+        {
+            Instantiate(releasedOrbPrefab, transform.position, Quaternion.identity);
+        }
 
         if (currentOrbs <= 0)
         {

@@ -47,16 +47,20 @@ MonoBehaviour:
   sceneMusic:
   - sceneName: Level1
     music: {fileID: 8300000, guid: 717608d6cc5a6c94fa13c7b5d028f576, type: 3}
-    volume: 0.45
+    volume: 0.5
+    startTime: 0
   - sceneName: SampleScene
     music: {fileID: 8300000, guid: 2a308779784172b4fb6c01dbb1dde2d8, type: 3}
-    volume: 0.45
+    volume: 0.55
+    startTime: 0
   - sceneName: World3_Maze
     music: {fileID: 8300000, guid: d39150eb7f892f14982bfd2292ceacdf, type: 3}
-    volume: 0.45
-  - sceneName: World3_Boss
+    volume: 0.55
+    startTime: 0
+  - sceneName: World4_Boss
     music: {fileID: 8300000, guid: 0dc6eb25bbddda843806473b2404ed14, type: 3}
-    volume: 0.5
+    volume: 0.6
+    startTime: 161
   musicFadeTime: 1.5
   sounds:
   - name: Jump
