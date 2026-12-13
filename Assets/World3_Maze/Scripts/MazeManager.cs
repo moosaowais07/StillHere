@@ -69,6 +69,7 @@ public class MazeManager : MonoBehaviour
     public void UseDoor(MazeDoor door)
     {
         if (worldComplete) return;
+        AudioManager.Play("Door");
 
         if (door.doorType == MazeDoor.DoorType.Exit)
         {

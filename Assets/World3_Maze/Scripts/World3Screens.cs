@@ -25,6 +25,9 @@ public class World3Screens : MonoBehaviour
     [Tooltip("Scene to load after the end screen. Leave empty to stay on the end screen.")]
     [SerializeField] private string nextSceneName = "";
     [SerializeField] private float timeBeforeNextScene = 5f;
+    [Tooltip("Music to fade to when the end screen shows. Leave empty to keep the world's music (World 3). Use EndMusic in World 4.")]
+    [SerializeField] private AudioClip endMusic;
+    [SerializeField][Range(0f, 1f)] private float endMusicVolume = 0.5f;
 
     private bool screenShowing;
     public bool ScreenShowing => screenShowing;
@@ -92,6 +95,7 @@ public class World3Screens : MonoBehaviour
 
     IEnumerator ShowNotYet()
     {
+        AudioManager.Play("Pause");
         notYetScreen.SetActive(true);
         yield return new WaitForSecondsRealtime(notYetTime);
         SendBack();
@@ -115,6 +119,10 @@ public class World3Screens : MonoBehaviour
 
         screenShowing = true;
         Time.timeScale = 0f; // the world is finished, so everything stays still
+
+        // Fade to the ending music, if one is set.
+        if (endMusic != null && AudioManager.Instance != null)
+            AudioManager.Instance.PlayMusic(endMusic, endMusicVolume);
 
         if (endScreen != null)
             StartCoroutine(PlayEnd());

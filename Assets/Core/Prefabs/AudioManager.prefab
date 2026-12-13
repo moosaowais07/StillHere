@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &612745961515563900
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4213184400088274954}
+  - component: {fileID: 4268303005747460536}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4213184400088274954
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612745961515563900}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.04834, y: 0.08777, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4268303005747460536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612745961515563900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc9608421834b12449a3cbdb843e4a52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  sceneMusic:
+  - sceneName: Level1
+    music: {fileID: 8300000, guid: 717608d6cc5a6c94fa13c7b5d028f576, type: 3}
+    volume: 0.45
+  - sceneName: SampleScene
+    music: {fileID: 8300000, guid: 2a308779784172b4fb6c01dbb1dde2d8, type: 3}
+    volume: 0.45
+  - sceneName: World3_Maze
+    music: {fileID: 8300000, guid: d39150eb7f892f14982bfd2292ceacdf, type: 3}
+    volume: 0.45
+  - sceneName: World3_Boss
+    music: {fileID: 8300000, guid: 0dc6eb25bbddda843806473b2404ed14, type: 3}
+    volume: 0.5
+  musicFadeTime: 1.5
+  sounds:
+  - name: Jump
+    clips:
+    - {fileID: 8300000, guid: 22a7a8c9efb827147b8ae411847798fc, type: 3}
+    volume: 0.7
+    pitchVariation: 0.1
+  - name: Punch
+    clips:
+    - {fileID: 8300000, guid: aa680fd0062b1b2449ae2877912cae69, type: 3}
+    volume: 0.8
+    pitchVariation: 0.1
+  - name: Hurt
+    clips:
+    - {fileID: 8300000, guid: 7f9b342e0ad768c4f8a6de32998f5310, type: 3}
+    volume: 0.5
+    pitchVariation: 0.05
+  - name: Door
+    clips:
+    - {fileID: 8300000, guid: c350e9007c752f748a771395da5de3c2, type: 3}
+    volume: 0.8
+    pitchVariation: 0.05
+  - name: CarPass
+    clips:
+    - {fileID: 8300000, guid: 5bf8f9681f632414196c9e4d38f6c427, type: 3}
+    volume: 0.7
+    pitchVariation: 0.1
+  - name: Arrow
+    clips:
+    - {fileID: 8300000, guid: d90878bdb70706549bbead45a4e41d5c, type: 3}
+    volume: 0.7
+    pitchVariation: 0.1
+  - name: Footstep
+    clips:
+    - {fileID: 8300000, guid: 49a92def93eed5c408953d6b8eaf1def, type: 3}
+    volume: 0.4
+    pitchVariation: 0.15
+  - name: FootstepGrass
+    clips:
+    - {fileID: 8300000, guid: c34e1b8bcc510b348b07405e27041ca0, type: 3}
+    volume: 0.4
+    pitchVariation: 0.15
+  - name: Breathe
+    clips:
+    - {fileID: 8300000, guid: a1e8c3e53bb4f854e9a1040a22922beb, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+  - name: Rain
+    clips:
+    - {fileID: 8300000, guid: 8861f341e6835084e9e90e46ce973324, type: 3}
+    volume: 0.1
+    pitchVariation: 0
+  - name: Pause
+    clips:
+    - {fileID: 8300000, guid: a5ee62558831bfe4cacfd422b55afeb4, type: 3}
+    volume: 0.6
+    pitchVariation: 0
+  masterVolume: 1
+  musicVolume: 1
+  sfxVolume: 1

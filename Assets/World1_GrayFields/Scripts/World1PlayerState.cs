@@ -70,7 +70,10 @@ namespace GrayFields
         public void TakeHit()
         {
             if (IsPlaying)
+            {
                 weight.AddHitWeight();
+                AudioManager.Play("Hurt");
+            }
         }
 
         public void RespawnAfterFall()
@@ -97,6 +100,7 @@ namespace GrayFields
 
         private IEnumerator ShowNotYet(CheckpointManager manager, bool resetWeight)
         {
+            AudioManager.Play("Pause");
             notYetScreen.SetActive(true);
             yield return new WaitForSecondsRealtime(2f);
             if (manager != null)

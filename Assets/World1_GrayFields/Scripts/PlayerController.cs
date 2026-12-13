@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -47,6 +46,8 @@ public class PlayerController : MonoBehaviour
             ridingPlatform = null;
             isJumping = true;
             jumpHoldTimer = 0f;
+
+            AudioManager.Play("Jump");
         }
 
         if (Input.GetKey(KeyCode.Space) && isJumping)
@@ -63,7 +64,7 @@ public class PlayerController : MonoBehaviour
             isJumping = false;
         }
 
-        if (Input.GetKeyDown(KeyCode.J)||Input.GetKeyDown(KeyCode.X))
+        if (Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.X))
         {
             Attack();
         }
@@ -120,6 +121,8 @@ public class PlayerController : MonoBehaviour
 
     void Attack()
     {
+        AudioManager.Play("Punch");
+
         if (saadAnimator != null) saadAnimator.PlayPunch();
 
         Collider2D[] enemies = Physics2D.OverlapCircleAll(

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Breathe : MonoBehaviour
 {
-    public bool unlocked;            
+    public bool unlocked;
     public static bool everUnlocked;
     public float slowScale = 0.5f;
     public float calmPerSecond = 0.25f;
@@ -15,6 +15,7 @@ public class Breathe : MonoBehaviour
 
     PanicMeter panicMeter;
     float normalFixedDelta;
+    bool wasHolding; // was L held last frame? Used to start and stop the breathing sound once
 
     void Start()
     {
@@ -27,12 +28,14 @@ public class Breathe : MonoBehaviour
     {
         if (PauseMenu.IsPaused)
         {
+            StopBreathingSound();
             Time.timeScale = 0f;
             return;
         }
 
         if (pauseScreens != null && pauseScreens.ScreenShowing)
         {
+            StopBreathingSound();
             Time.fixedDeltaTime = normalFixedDelta;
             return;
         }
@@ -50,10 +53,26 @@ public class Breathe : MonoBehaviour
         }
 
         Time.fixedDeltaTime = normalFixedDelta * Time.timeScale;
+
+        // Breathing sound: start when L is first held, stop when it's let go.
+        if (holding && !wasHolding) AudioManager.Loop("Breathe");
+        if (!holding && wasHolding) AudioManager.StopLooping("Breathe");
+        wasHolding = holding;
+    }
+
+    void StopBreathingSound()
+    {
+        if (wasHolding)
+        {
+            AudioManager.StopLooping("Breathe");
+            wasHolding = false;
+        }
     }
 
     void OnDisable()
     {
+        StopBreathingSound();
+
         if (pauseScreens == null || !pauseScreens.ScreenShowing)
             Time.timeScale = 1f;
         if (normalFixedDelta > 0f)

@@ -58,6 +58,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeHit()
     {
+        AudioManager.Play("Hurt");
         if (dead || Time.time < invincibleUntil) return;
 
         currentOrbs--;

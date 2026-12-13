@@ -44,7 +44,7 @@ public class PlaceholderPlayer : MonoBehaviour
 
         Vector2 v = Velocity;
         v.x = h * moveSpeed;
-        if (MazeInput.JumpPressed() && grounded) v.y = jumpForce;
+        if (MazeInput.JumpPressed() && grounded) { v.y = jumpForce; AudioManager.Play("Jump"); }
         Velocity = v;
 
         if (MazeInput.AttackPressed()) Attack();
@@ -66,6 +66,7 @@ public class PlaceholderPlayer : MonoBehaviour
 
     void Attack()
     {
+        AudioManager.Play("Punch");
         Vector2 center = (Vector2)transform.position + new Vector2(facing * attackRange * 0.6f, 0f);
         Collider2D[] hits = Physics2D.OverlapCircleAll(center, attackRange * 0.6f);
         foreach (Collider2D hit in hits)

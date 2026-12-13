@@ -22,6 +22,7 @@ public class MazeHazard : MonoBehaviour
             return;
 
         MazeManager.Instance.ReportHazardHit(gameObject.name); // for Analytics, e.g. "Pit" or "Spikes"
+        AudioManager.Play("Hurt");
 
         if (World3Screens.Instance != null)
             World3Screens.Instance.HazardHit();

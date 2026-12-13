@@ -6214,6 +6214,8 @@ MonoBehaviour:
   endFadeTime: 1.5
   nextSceneName: 
   timeBeforeNextScene: 5
+  endMusic: {fileID: 8300000, guid: 772a786899c87f24f85516a26f5e20a4, type: 3}
+  endMusicVolume: 0.7
 --- !u!1 &1320749906
 GameObject:
   m_ObjectHideFlags: 0
@@ -6320,6 +6322,7 @@ GameObject:
   - component: {fileID: 2200000540}
   - component: {fileID: 2200000541}
   - component: {fileID: 2200000542}
+  - component: {fileID: 2200000543}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -8404,6 +8407,63 @@ Transform:
   - {fileID: 313236440}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2041460424
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 612745961515563900, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.04834
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.08777
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
 --- !u!224 &2086892652 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3139893837742571546, guid: f775f3c2126101e47abda641c18e5174, type: 3}
@@ -9174,6 +9234,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World4IntroOnce
   screens: {fileID: 1307072213}
+--- !u!114 &2200000543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355123343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 514070363113e204a9b2232c33ef6673, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
+  soundName: Footstep
+  stepInterval: 0.35
+  minSpeed: 0.5
 --- !u!1001 &6411056900981103230
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9253,3 +9328,4 @@ SceneRoots:
   - {fileID: 1857222961}
   - {fileID: 1974920902}
   - {fileID: 574363472}
+  - {fileID: 2041460424}

@@ -34,8 +34,8 @@ public class PlayerMovement : MonoBehaviour
         Collider2D[] hits = Physics2D.OverlapCircleAll(feet, 0.15f, groundsLayer);
         foreach (Collider2D h in hits)
         {
-            if (h.isTrigger) continue;                                  
-            if (h.transform == transform || h.transform.IsChildOf(transform)) continue;   
+            if (h.isTrigger) continue;
+            if (h.transform == transform || h.transform.IsChildOf(transform)) continue;
             isGrounded = true;
             break;
         }
@@ -43,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
         if (isGrounded && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            AudioManager.Play("Jump");
         }
 
         if (move != 0f) sr.flipX = move < 0f;

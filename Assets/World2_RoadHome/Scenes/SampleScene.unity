@@ -6261,6 +6261,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &500014148
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 612745961515563900, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.04834
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.08777
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213184400088274954, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
 --- !u!1 &505028844
 GameObject:
   m_ObjectHideFlags: 0
@@ -14861,6 +14918,23 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3139893837742571546, guid: f775f3c2126101e47abda641c18e5174, type: 3}
   m_PrefabInstance: {fileID: 6454169312907137940}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1406223025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1406223023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1d293cf6aa186498cb025a6a87eef5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompleteScreen
+  fadeScreen: {fileID: 0}
+  nextScene: World3_Maze
+  holdTime: 6
+  allowSkip: 1
+  fadeTime: 1.5
 --- !u!1 &1408221160
 GameObject:
   m_ObjectHideFlags: 0
@@ -16959,6 +17033,7 @@ GameObject:
   - component: {fileID: 1901429336}
   - component: {fileID: 1901429337}
   - component: {fileID: 1901429338}
+  - component: {fileID: 1901429339}
   m_Layer: 0
   m_Name: Saad
   m_TagString: Player
@@ -17223,6 +17298,21 @@ MonoBehaviour:
   radius: 1.1
   speed: 90
   squash: 0.7
+--- !u!114 &1901429339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901429328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 514070363113e204a9b2232c33ef6673, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
+  soundName: Footstep
+  stepInterval: 0.35
+  minSpeed: 0.5
 --- !u!1 &1905120512
 GameObject:
   m_ObjectHideFlags: 0
@@ -18118,7 +18208,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1575060285152273414, guid: f775f3c2126101e47abda641c18e5174, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1406223025}
   m_SourcePrefab: {fileID: 100100000, guid: f775f3c2126101e47abda641c18e5174, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -18191,3 +18284,4 @@ SceneRoots:
   - {fileID: 1438950270}
   - {fileID: 1916283384}
   - {fileID: 1836439889}
+  - {fileID: 500014148}
