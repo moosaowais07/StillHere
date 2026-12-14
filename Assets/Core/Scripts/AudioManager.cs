@@ -41,8 +41,12 @@ public class AudioManager : MonoBehaviour
 
     [Header("Background music (one track per scene)")]
     public SceneMusic[] sceneMusic;
-    [Tooltip("How long one track takes to fade into the next.")]
-    public float musicFadeTime = 1.5f;
+    [Tooltip("How long one track takes to fade into the next (and to fade out when a scene has no music).")]
+    public float musicFadeTime = 2f;
+    [Tooltip("When a track reaches its end, it fades out over this many seconds...")]
+    public float loopFadeOut = 3f;
+    [Tooltip("...and fades back in over this many seconds when it starts again.")]
+    public float loopFadeIn = 2f;
 
     [Header("Sound effects")]
     public Sound[] sounds;
@@ -54,8 +58,8 @@ public class AudioManager : MonoBehaviour
 
     const int SfxChannels = 8; // how many sound effects can play at the same time
 
-    AudioSource musicA, musicB;      // two music players so one can fade into the other
-    AudioSource activeMusic;
+    AudioSource activeMusic;         // the track playing now (old tracks fade out on their own player)
+    float loopFadeInTimer;           // counts down while a looping track fades back in
     float activeMusicVolume;
     float activeMusicStart;   // where the current track starts and loops back to
     Coroutine musicFade;
@@ -97,9 +101,7 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         // Music doesn't use Unity's own looping, so tracks can loop back to their start time.
-        musicA = MakeSource(false);
-        musicB = MakeSource(false);
-        activeMusic = musicA;
+        activeMusic = MakeSource(false);
 
         sfxPool = new AudioSource[SfxChannels];
         for (int i = 0; i < SfxChannels; i++) sfxPool[i] = MakeSource(false);
@@ -144,16 +146,35 @@ public class AudioManager : MonoBehaviour
 
     void Update()
     {
-        // Lets you change the volume sliders while the game is running.
-        if (musicFade == null && activeMusic.isPlaying)
-            activeMusic.volume = MusicTarget();
-
-        // When a track finishes, start it again from its start time.
-        if (musicFade == null && activeMusic.clip != null && !activeMusic.isPlaying)
+        if (musicFade == null && activeMusic != null && activeMusic.clip != null)
         {
-            activeMusic.time = SafeStart(activeMusic.clip, activeMusicStart);
-            activeMusic.volume = MusicTarget();
-            activeMusic.Play();
+            if (activeMusic.isPlaying)
+            {
+                // Normal volume (this also follows the volume sliders)...
+                float volume = MusicTarget();
+
+                // ...fading out as the track reaches its end...
+                float remaining = activeMusic.clip.length - activeMusic.time;
+                if (loopFadeOut > 0f && remaining < loopFadeOut)
+                    volume *= Mathf.Clamp01(remaining / loopFadeOut);
+
+                // ...and fading back in after it starts again.
+                if (loopFadeInTimer > 0f)
+                {
+                    volume *= 1f - Mathf.Clamp01(loopFadeInTimer / loopFadeIn);
+                    loopFadeInTimer -= Time.unscaledDeltaTime;
+                }
+
+                activeMusic.volume = volume;
+            }
+            else
+            {
+                // The track finished: start it again from its start time, fading in.
+                activeMusic.time = SafeStart(activeMusic.clip, activeMusicStart);
+                activeMusic.volume = 0f;
+                loopFadeInTimer = loopFadeIn;
+                activeMusic.Play();
+            }
         }
 
         foreach (var pair in loops)
@@ -190,38 +211,57 @@ public class AudioManager : MonoBehaviour
 
     IEnumerator FadeMusic(AudioClip clip, float volume, float startTime)
     {
-        AudioSource from = activeMusic;
-        AudioSource to = activeMusic == musicA ? musicB : musicA;
-        float fromStart = from.volume;
+        // The old track fades out on its own, from wherever its volume is now,
+        // so music is never cut off, even if tracks change quickly one after another.
+        AudioSource old = activeMusic;
+        if (old != null)
+        {
+            if (old.isPlaying) StartCoroutine(FadeOutAndRemove(old));
+            else Destroy(old);
+        }
 
-        activeMusic = to;
+        // The new track gets its own fresh player and fades in.
+        activeMusic = MakeSource(false);
         activeMusicVolume = volume;
         activeMusicStart = startTime;
-        if (clip != null)
+        loopFadeInTimer = 0f;
+
+        if (clip == null)
         {
-            to.clip = clip;
-            to.volume = 0f;
-            to.Play();
-            to.time = SafeStart(clip, startTime);
+            musicFade = null; // no music in this scene: the old track just fades away
+            yield break;
         }
-        else
-        {
-            to.clip = null; // no music here, so nothing restarts it
-        }
+
+        activeMusic.clip = clip;
+        activeMusic.volume = 0f;
+        activeMusic.Play();
+        activeMusic.time = SafeStart(clip, startTime);
 
         // Unscaled time, so the fade still works while the game is paused by a screen.
         for (float t = 0f; t < musicFadeTime; t += Time.unscaledDeltaTime)
         {
-            float k = t / musicFadeTime;
-            from.volume = Mathf.Lerp(fromStart, 0f, k);
-            if (clip != null) to.volume = Mathf.Lerp(0f, MusicTarget(), k);
+            activeMusic.volume = Mathf.Lerp(0f, MusicTarget(), t / musicFadeTime);
             yield return null;
         }
 
-        from.Stop();
-        from.volume = 0f;
-        if (clip != null) to.volume = MusicTarget();
+        activeMusic.volume = MusicTarget();
         musicFade = null;
+    }
+
+    IEnumerator FadeOutAndRemove(AudioSource source)
+    {
+        float startVolume = source.volume;
+        for (float t = 0f; t < musicFadeTime && source != null; t += Time.unscaledDeltaTime)
+        {
+            source.volume = Mathf.Lerp(startVolume, 0f, t / musicFadeTime);
+            yield return null;
+        }
+
+        if (source != null)
+        {
+            source.Stop();
+            Destroy(source);
+        }
     }
 
     float SafeStart(AudioClip clip, float startTime)
