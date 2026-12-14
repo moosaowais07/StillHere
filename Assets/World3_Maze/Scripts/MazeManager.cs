@@ -18,10 +18,11 @@ public class MazeManager : MonoBehaviour
 
     [Tooltip("How quickly the camera slides to the next room.")]
     public float cameraSpeed = 8f;
-        [Tooltip("Untick in World 4 so its data doesn't mix with World 3's Analytics.")]
+
+    [Tooltip("Untick in World 4 so its data doesn't mix with World 3's Analytics.")]
     public bool sendAnalytics = true;
 
-    [Tooltip("Show 'Follow Ayesha.' in the top corner.")]
+    [Tooltip("Show 'Follow Ayesha.' in the top corner (drawn by MazeHud).")]
     public bool showHint = true;
 
     public MazeRoom CurrentRoom { get; private set; }
@@ -201,22 +202,9 @@ public class MazeManager : MonoBehaviour
         messageTimer = seconds;
     }
 
-    // Simple on screen text for the prototype (no UI setup needed).
-    void OnGUI()
-    {
-        GUIStyle small = new GUIStyle(GUI.skin.label);
-        small.fontSize = 20;
-        small.alignment = TextAnchor.UpperRight;
-        small.normal.textColor = new Color(1f, 0.85f, 0.55f);
-        if (showHint) GUI.Label(new Rect(0, 15, Screen.width - 25, 40), "Follow Ayesha.", small);
+    // The short message currently showing (e.g. "...this isn't the way."), or empty.
+    // Drawn on screen by MazeHud, in the same font as the other screens.
+    public string CurrentMessage => messageTimer > 0f ? message : "";
 
-        if (messageTimer > 0f)
-        {
-            GUIStyle big = new GUIStyle(GUI.skin.label);
-            big.fontSize = 34;
-            big.alignment = TextAnchor.MiddleCenter;
-            big.normal.textColor = Color.white;
-            GUI.Label(new Rect(0, Screen.height * 0.35f, Screen.width, 60), message, big);
-        }
-    }
+    public bool WorldComplete => worldComplete;
 }
