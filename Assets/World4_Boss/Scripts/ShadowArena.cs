@@ -181,7 +181,7 @@ public sealed class ShadowArena : MonoBehaviour
 
     internal void UpdateBossLabel(int health, int maxHealth)
     {
-        bossLabel.SetText("Saad's Shadow  {0}/{1}\nJ / X  Punch during recovery", health, maxHealth);
+        bossLabel.SetText("Saad's Shadow  {0}/{1}\nJ / X  Punch when it's light or gold", health, maxHealth);
         bossHealthFill.localScale = new Vector3((float)health / maxHealth, 1f, 1f);
     }
 
