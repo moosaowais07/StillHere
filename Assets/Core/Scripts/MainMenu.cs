@@ -77,7 +77,7 @@ public class MainMenu : MonoBehaviour
             yield break;
         }
 
-        SceneManager.LoadScene(firstSceneName);
+        SceneManager.LoadScene("IntroCutscene");
     }
 
     public void ShowCredits()
