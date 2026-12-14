@@ -18,6 +18,18 @@ public sealed class ShadowArena : MonoBehaviour
     [SerializeField] private World3Screens screens;
     [SerializeField] private Sprite memorySprite;
 
+    [Header("Saad's Shadow")]
+    [Tooltip("The Saad's Shadow prefab. If empty, the shadow is built in code like before.")]
+    [SerializeField] private GameObject shadowPrefab;
+    [Tooltip("Where the shadow appears, relative to the arena.")]
+    [SerializeField] private Vector2 shadowSpawnPosition = new Vector2(3.7f, -2.56f);
+
+    [Header("Ending: the shadow dissolves into light (only used when there is no prefab)")]
+    [Tooltip("ReflectionMat (the material made from the ReflectionDissolve shader graph).")]
+    [SerializeField] private Material dissolveMaterial;
+    [Tooltip("How long the shadow takes to dissolve before the end screen shows.")]
+    [SerializeField] private float dissolveTime = 2.5f;
+
     private static readonly Vector2[] MemoryPositions =
     {
         new(-5.25f, -2.35f), new(5.25f, -2.35f), new(0f, -1.48f)
@@ -69,6 +81,45 @@ public sealed class ShadowArena : MonoBehaviour
         Camera arenaCamera = MazeManager.Instance.cam;
         arenaCamera.orthographicSize = Mathf.Max(arenaCamera.orthographicSize, 8f / arenaCamera.aspect);
 
+        if (shadowPrefab != null)
+            SpawnShadowFromPrefab();
+        else
+            BuildShadowInCode();
+
+        SpawnMemories();
+    }
+
+    // Creates the shadow from the prefab, which is set up in the editor
+    // (sprite, dissolve material, collider, animator, smoke effect and so on).
+    private void SpawnShadowFromPrefab()
+    {
+        GameObject enemy = Instantiate(shadowPrefab, transform);
+        enemy.name = "Saad's Shadow";
+        enemy.transform.localPosition = new Vector3(shadowSpawnPosition.x, shadowSpawnPosition.y, 0f);
+
+        var body = enemy.GetComponent<Rigidbody2D>();
+        var sprite = enemy.GetComponent<SpriteRenderer>();
+        var animation = enemy.GetComponent<SaadAnimator>();
+        shadow = enemy.GetComponent<SaadShadow>();
+
+        if (body == null || sprite == null || animation == null || shadow == null)
+        {
+            Debug.LogError("ShadowArena: the Saad's Shadow prefab needs a Rigidbody2D, SpriteRenderer, " +
+                           "SaadAnimator and SaadShadow on its main object.", enemy);
+            return;
+        }
+
+        // Always draw just behind Saad, whatever sorting layer he uses.
+        var playerSprite = combatMovement.GetComponent<SpriteRenderer>();
+        sprite.sortingLayerID = playerSprite.sortingLayerID;
+        sprite.sortingOrder = playerSprite.sortingOrder - 1;
+
+        shadow.Initialize(this, playerBody, body, sprite, animation);
+    }
+
+    // The old way: builds the shadow piece by piece in code. Only used if no prefab is set.
+    private void BuildShadowInCode()
+    {
         var playerSprite = combatMovement.GetComponent<SpriteRenderer>();
         var playerAnimator = combatMovement.GetComponent<Animator>();
         var playerCollider = combatMovement.GetComponent<BoxCollider2D>();
@@ -78,7 +129,8 @@ public sealed class ShadowArena : MonoBehaviour
         enemy.transform.localPosition = new Vector3(3.7f, -2.56f, 0f);
         var sprite = enemy.AddComponent<SpriteRenderer>();
         sprite.sprite = playerSprite.sprite;
-        sprite.sharedMaterial = playerSprite.sharedMaterial;
+        // Use the dissolve material if one is set, so the shadow can break apart at the end.
+        sprite.sharedMaterial = dissolveMaterial != null ? dissolveMaterial : playerSprite.sharedMaterial;
         sprite.sortingLayerID = playerSprite.sortingLayerID;
         sprite.sortingOrder = playerSprite.sortingOrder - 1;
         var body = enemy.AddComponent<Rigidbody2D>();
@@ -90,9 +142,10 @@ public sealed class ShadowArena : MonoBehaviour
         collider.isTrigger = true;
         enemy.AddComponent<Animator>().runtimeAnimatorController = playerAnimator.runtimeAnimatorController;
         var animation = enemy.AddComponent<SaadAnimator>();
+        if (dissolveMaterial != null)
+            enemy.AddComponent<ReflectionDissolve>().duration = dissolveTime;
         shadow = enemy.AddComponent<SaadShadow>();
         shadow.Initialize(this, playerBody, body, sprite, animation);
-        SpawnMemories();
     }
 
     internal bool IsPaused => finished || screens.ScreenShowing;
@@ -144,6 +197,23 @@ public sealed class ShadowArena : MonoBehaviour
         playerBody.linearVelocity = Vector2.zero;
         weightMeter.SetActive(false);
         bossLabel.gameObject.SetActive(false);
+        StartCoroutine(EndingSequence());
+    }
+
+    // The shadow dissolves into light, there is a short quiet pause, then the end screen.
+    private IEnumerator EndingSequence()
+    {
+        ReflectionDissolve dissolve = shadow != null ? shadow.GetComponent<ReflectionDissolve>() : null;
+        if (dissolve != null)
+        {
+            dissolve.Play();
+            yield return new WaitForSecondsRealtime(dissolve.duration + 0.8f);
+        }
+        else if (shadow != null)
+        {
+            shadow.gameObject.SetActive(false); // no dissolve set up: just remove it like before
+        }
+
         screens.ShowEnd();
     }
 

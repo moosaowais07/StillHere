@@ -556,7 +556,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -655,6 +655,7 @@ GameObject:
   - component: {fileID: 574363471}
   - component: {fileID: 574363470}
   - component: {fileID: 2200000524}
+  - component: {fileID: 2200000525}
   m_Layer: 0
   m_Name: Arena
   m_TagString: Untagged
@@ -8407,6 +8408,55 @@ Transform:
   - {fileID: 313236440}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2007637761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2007637763}
+  - component: {fileID: 2007637762}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2007637762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007637761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: ecaa9ae10c1d44149a56f58689bbea20, type: 2}
+--- !u!4 &2007637763
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007637761}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1280, y: 720, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2041460424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9001,6 +9051,22 @@ MonoBehaviour:
   bossHealthFill: {fileID: 2200000535}
   screens: {fileID: 1307072213}
   memorySprite: {fileID: -762006884320212971, guid: 3ade5c66981bfbb46821cd16c9457583, type: 3}
+  shadowPrefab: {fileID: 7484289399116026990, guid: 5dcc6ca3845aa604bb3e0f58a284c785, type: 3}
+  shadowSpawnPosition: {x: 3.7, y: -2.56}
+  dissolveMaterial: {fileID: 0}
+  dissolveTime: 2.5
+--- !u!114 &2200000525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 574363469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ae8b90b715805c4c8770b290a1d33b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightsOnInRoom
 --- !u!1 &2200000530
 GameObject:
   m_ObjectHideFlags: 0
@@ -9329,3 +9395,4 @@ SceneRoots:
   - {fileID: 1974920902}
   - {fileID: 574363472}
   - {fileID: 2041460424}
+  - {fileID: 2007637763}

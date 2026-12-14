@@ -6,7 +6,7 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
 
     private const int MaxHealth = 8;
     private const float PunchReach = 1.45f;
-    private static readonly Color ShadowColor = new Color32(87, 72, 136, 255);
+    private static readonly Color ShadowColor = new Color32(150, 125, 220, 255);
     private static readonly Color WindupColor = new Color32(235, 151, 100, 255);
     private static readonly Color RecoveryColor = new Color32(163, 139, 217, 255);
 
@@ -165,7 +165,9 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
         arena.UpdateBossLabel(health, MaxHealth);
         if (health == 0)
         {
-            gameObject.SetActive(false);
+            // Stay visible: ShadowArena makes the shadow dissolve into light, then shows the end screen.
+            sprite.color = Color.white;
+            animationDriver.SetMovement(0f, 0f, true);
             arena.Win();
         }
     }

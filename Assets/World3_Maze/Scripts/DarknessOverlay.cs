@@ -4,6 +4,7 @@ using UnityEngine;
 // It puts a huge black sheet over the level, with a small soft hole around Saad so
 // he can just about see himself. When Ayesha blinks, the black sheet disappears for a
 // moment and the whole room is visible. Then it goes black again.
+// Other scripts (like LightsOnInRoom in World 4) can switch the darkness off with SetDark(false).
 
 public class DarknessOverlay : MonoBehaviour
 {
@@ -26,14 +27,15 @@ public class DarknessOverlay : MonoBehaviour
     [Header("Drawing order")]
     [Tooltip("Must be drawn on top of everything. Only change this if you use other Sorting Layers.")]
     public string sortingLayerName = "Darkness";
- 
+
     public int sortingOrder = 1000;
 
-    const float sheetSize = 60f;   //the black sheet is 60 x 60 units, much bigger than the screen
+    const float sheetSize = 60f;   // the black sheet is 60 x 60 units, much bigger than the screen
     const int textureSize = 1024;
 
     SpriteRenderer sheet;
     float darkness = 1f;
+    bool darkOn = true;            // false while another script has switched the darkness off
 
     void Start()
     {
@@ -85,11 +87,12 @@ public class DarknessOverlay : MonoBehaviour
         sheet.sprite = sprite;
         sheet.sortingLayerName = sortingLayerName;
         sheet.sortingOrder = sortingOrder;
+        sheet.gameObject.SetActive(darkOn); // in case SetDark(false) was called before the sheet existed
     }
 
     void LateUpdate()
     {
-        if (sheet == null) return;
+        if (sheet == null || !darkOn) return;
 
         // Follow Saad so the hole is always around him.
         if (player != null)
@@ -104,6 +107,7 @@ public class DarknessOverlay : MonoBehaviour
     // Lets other scripts switch the darkness off and on (used by World 4's arena).
     public void SetDark(bool on)
     {
+        darkOn = on;
         if (sheet != null && sheet.gameObject.activeSelf != on)
             sheet.gameObject.SetActive(on);
     }
