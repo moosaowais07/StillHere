@@ -161,12 +161,12 @@ namespace GrayFields
             StartCoroutine(ShowEndThenLoad());
         }
 
-        // Fades in the end screen, then LoadRoadHome waits 3 seconds and loads World 2.
+        // World 1 Complete screen first, then the highway cutscene, then World 2.
         private IEnumerator ShowEndThenLoad()
         {
             yield return new WaitForSecondsRealtime(1f);
-            yield return PlayHighwayCutscene();
 
+            // 1. Fade in the "World 1 Complete" screen and let the player read it.
             if (endScreen != null)
             {
                 endScreen.gameObject.SetActive(true);
@@ -177,9 +177,18 @@ namespace GrayFields
                     yield return null;
                 }
                 endScreen.alpha = 1f;
+
+                yield return new WaitForSecondsRealtime(3f);
             }
 
-            yield return LoadRoadHome();
+            // 2. Play the highway cutscene on top of it.
+            yield return PlayHighwayCutscene();
+
+            // 3. Hide the end screen so it doesn't flash back when the cutscene closes, then load World 2.
+            if (endScreen != null)
+                endScreen.gameObject.SetActive(false);
+
+            yield return LoadRoadHome(0f);
         }
 
         private IEnumerator PlayHighwayCutscene()
@@ -276,9 +285,10 @@ namespace GrayFields
             return rect;
         }
 
-        private IEnumerator LoadRoadHome()
+        private IEnumerator LoadRoadHome(float delay)
         {
-            yield return new WaitForSecondsRealtime(3f);
+            if (delay > 0f)
+                yield return new WaitForSecondsRealtime(delay);
 
             const string roadHomePath = "Assets/World2_RoadHome/Scenes/SampleScene.unity";
             int buildIndex = SceneUtility.GetBuildIndexByScenePath(roadHomePath);

@@ -16,6 +16,8 @@ public sealed class PauseMenu : MonoBehaviour
 {
     public static bool IsPaused { get; private set; }
     private const string MenuSceneName = "MainMenu";
+    // Scenes where Esc should NOT open the pause menu.
+    private static readonly string[] NoPauseScenes = { "MainMenu", "EndCredits" };
     private static PauseMenu instance;
     private GameObject panel;
     private bool paused;
@@ -35,9 +37,14 @@ public sealed class PauseMenu : MonoBehaviour
         TryInstall(scene);
     }
 
+    private static bool IsNoPauseScene(string sceneName)
+    {
+        return System.Array.IndexOf(NoPauseScenes, sceneName) >= 0;
+    }
+
     private static void TryInstall(Scene scene)
     {
-        if (scene.name == MenuSceneName)
+        if (IsNoPauseScene(scene.name))
             return;
         if (instance == null && FindFirstObjectByType<PauseMenu>() == null)
             new GameObject("Pause Menu").AddComponent<PauseMenu>();
@@ -74,8 +81,8 @@ public sealed class PauseMenu : MonoBehaviour
 
     private void Update()
     {
-        // No pausing on the main menu.
-        if (SceneManager.GetActiveScene().name == MenuSceneName)
+        // No pausing on the main menu or the end credits.
+        if (IsNoPauseScene(SceneManager.GetActiveScene().name))
             return;
 
         if (Input.GetKeyDown(KeyCode.Escape))

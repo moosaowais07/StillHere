@@ -1,0 +1,97 @@
+<size=150%><b>STILL HERE</b></size>
+A game about depression, anxiety, loneliness and grief
+
+
+
+<size=120%><b>MADE BY</b></size>
+
+Hamza Omer
+Core systems and World 1: The Gray Fields
+
+Zoraiz Azeem
+World 2: The Road Home
+
+Moosa Owais
+World 3: The Maze of Home and audio
+
+All of us
+World 4: Where the Silence Ends
+
+
+
+<size=120%><b>MUSIC</b></size>
+
+Scott Buckley
+"The Weight of Air - Katabasis I"
+"Nightfall"
+"Monomyth - The Spaces Between"
+"Monomyth - The Encounter"
+"A Kind Of Hope"
+Released under CC-BY 4.0
+www.scottbuckley.com.au
+
+
+
+<size=120%><b>ART</b></size>
+
+Characters - Mucho Pixels
+House interiors - segart
+Traps - BDragon1727
+Storeroom tiles - Guardian
+Night sky - Shiroze
+Dark hands - alberobello
+Effects - matheusgg99
+
+
+
+<size=120%><b>SOUND</b></size>
+
+Car passing - InspectorJ (www.jshaw.co.uk) of Freesound.org, CC BY 4.0
+Breathing - VoiceBosch, CC BY-SA 4.0
+Arrow shot - dorkster, CC BY-SA 3.0
+Hurt sounds - EZduzziteh
+Doors - qubodup
+Rain - alxl
+Jump, footsteps, punches and interface sounds - Kenney
+
+
+
+<size=120%><b>PLAYTESTERS</b></size>
+
+Ahmed
+Anas
+Aneeq
+Awais Gill
+Azfar Ali
+Eschal
+Hassan
+Huzefa
+Ikramah Elahi
+Javaria Rizwan
+Moiz
+Muhammad Ayub Ansari
+Noor
+Yousuf
+Zarrar ul Arfeen
+
+
+
+<size=120%><b>MADE WITH</b></size>
+
+Unity, Visual Studio, GitHub Desktop, Photopea, Audacity
+
+CS 319: Introduction to Game Design and Development
+Habib University
+
+
+
+If you or someone you know is struggling, please reach out.
+Rozan Counseling Helpline (Pakistan): 0304 111 1741
+In an emergency, call 1122.
+
+
+
+
+<size=130%>Thank you for playing.</size>
+
+<size=130%><b>You are still here.</b></size>

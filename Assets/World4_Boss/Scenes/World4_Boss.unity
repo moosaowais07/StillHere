@@ -6213,8 +6213,8 @@ MonoBehaviour:
   notYetTime: 2
   endScreen: {fileID: 2086892655}
   endFadeTime: 1.5
-  nextSceneName: 
-  timeBeforeNextScene: 5
+  nextSceneName: EndCredits
+  timeBeforeNextScene: 4
   endMusic: {fileID: 8300000, guid: 772a786899c87f24f85516a26f5e20a4, type: 3}
   endMusicVolume: 0.7
 --- !u!1 &1320749906

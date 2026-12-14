@@ -23,6 +23,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/World4_Boss/Scenes/World4_Boss.unity
     guid: b872aabc03462b648826fa8c06c7bc5e
+  - enabled: 1
+    path: Assets/Core/Scenes/EndCredits.unity
+    guid: d43c7f35b5086cb40a52ee177e2e061a
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 23394dc7b634e6c4f9c7380836aeb6b9, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
