@@ -14995,7 +14995,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CompleteScreen
   fadeScreen: {fileID: 0}
-  nextScene: World3_Maze
+  nextScene: Cutscene_PostWorld2
   holdTime: 6
   allowSkip: 1
   fadeTime: 1.5

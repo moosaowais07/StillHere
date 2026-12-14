@@ -5,11 +5,11 @@ A game about depression, anxiety, loneliness and grief
 
 <size=120%><b>MADE BY</b></size>
 
-Hamza Omer
+Zoraiz Azeem
 Core systems and World 1: The Gray Fields
 
-Zoraiz Azeem
-World 2: The Road Home
+Hamza Omer
+World 2: The Road Home and aesthetics
 
 Moosa Owais
 World 3: The Maze of Home and audio
