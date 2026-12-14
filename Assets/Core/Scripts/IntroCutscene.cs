@@ -9,6 +9,8 @@ public sealed class IntroCutscene : MonoBehaviour
     [SerializeField] private string nextSceneName = "Level1";
     [SerializeField] private Sprite saadSprite;
     [SerializeField] private Sprite ayeshaSprite;
+    [SerializeField] private Sprite backgroundSprite;
+    [SerializeField] private TMP_FontAsset introFont;
     private TextMeshProUGUI caption;
     private RectTransform saad;
     private RectTransform ayesha;
@@ -42,15 +44,25 @@ public sealed class IntroCutscene : MonoBehaviour
         var background = new GameObject("Background");
         background.transform.SetParent(canvasObject.transform, false);
         var image = background.AddComponent<Image>();
-        image.color = new Color(0.015f, 0.02f, 0.06f, 1f);
+        image.sprite = backgroundSprite;
+        image.color = backgroundSprite != null ? Color.white : new Color(0.015f, 0.02f, 0.06f, 1f);
+        image.preserveAspect = false;
         var backgroundRect = background.GetComponent<RectTransform>();
         backgroundRect.anchorMin = Vector2.zero;
         backgroundRect.anchorMax = Vector2.one;
         backgroundRect.offsetMin = backgroundRect.offsetMax = Vector2.zero;
+        if (backgroundSprite == null)
+        {
+            CreateBackdropRect(canvasObject.transform, "Simple Ground",
+                new Color(0.035f, 0.04f, 0.07f, 1f), new Vector2(0f, -250f), new Vector2(1800f, 300f));
+            CreateBackdropRect(canvasObject.transform, "Simple Horizon",
+                new Color(0.1f, 0.12f, 0.2f, 1f), new Vector2(0f, -40f), new Vector2(1800f, 90f));
+        }
 
         var textObject = new GameObject("Caption");
         textObject.transform.SetParent(canvasObject.transform, false);
         caption = textObject.AddComponent<TextMeshProUGUI>();
+        caption.font = introFont;
         caption.alignment = TextAlignmentOptions.Center;
         caption.fontSize = 30f;
         caption.enableAutoSizing = true;
@@ -151,11 +163,25 @@ public sealed class IntroCutscene : MonoBehaviour
         return rect;
     }
 
+    private static RectTransform CreateBackdropRect(Transform parent, string name, Color color,
+        Vector2 position, Vector2 size)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        var image = go.AddComponent<Image>();
+        image.color = color;
+        var rect = go.GetComponent<RectTransform>();
+        rect.sizeDelta = size;
+        rect.anchoredPosition = position;
+        return rect;
+    }
+
     private static TextMeshProUGUI CreateSymbol(string value, Color color, Vector2 position)
     {
         var go = new GameObject("Visual Symbol");
         go.transform.SetParent(GameObject.Find("Intro Cutscene Canvas").transform, false);
         var text = go.AddComponent<TextMeshProUGUI>();
+        text.font = FindFirstObjectByType<IntroCutscene>()?.introFont;
         text.text = value;
         text.fontSize = 72f;
         text.alignment = TextAlignmentOptions.Center;
