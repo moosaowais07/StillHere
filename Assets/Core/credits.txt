@@ -138,11 +138,27 @@ Dark hands (World 3)
   police lights, health orbs, UI screens and the World 2 scripts were made
   by the team using the assets above.
 
+[WORLD 4: WHERE THE SILENCE ENDS]
+
+  Pack:     Pixel FX Pack - 11 Visual Effects (Impact and Explosion Effects)
+  Artist:   MatheusGG28
+  Link:     https://matheusgg99.itch.io/impact-and-explosion-effects-pack
+  License:  Free for personal and commercial use (credit appreciated)
+  Used for: Saad's Shadow's shockwaves
+
+  Pack:     [KENNEY PACK NAME]
+  Artist:   Kenney (www.kenney.nl)
+  Link:     [KENNEY PACK LINK]
+  License:  CC0 1.0
+  Used for: Dust when Saad's Shadow slams the ground
+
 Made by the team
   - Darkness / circle-of-sight effect (generated in code)
   - Glows around traps, pits and the exit door
   - Stairwell staircase (built from the stair piece in the house tileset)
   - Start, "Not yet" and end screens
+  - Smoke around Saad's Shadow (Unity particle system)
+  - Dissolve effect when Saad's Shadow is defeated (Shader Graph)
 
 ========================================================
 MUSIC
@@ -150,6 +166,7 @@ MUSIC
 
 All music by Scott Buckley, released under CC BY 4.0. www.scottbuckley.com.au
 
+  Menu:     "The Weight of Air - Katabasis II" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
   World 1:  "The Weight of Air - Katabasis I" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
   World 2:  "Nightfall" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
   World 3:  "Monomyth - The Spaces Between" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
@@ -178,6 +195,9 @@ SOUND EFFECTS
   Jump, footsteps: RPG Audio by Kenney - https://kenney.nl/assets/rpg-audio - CC0
   Punch, footsteps on grass: Impact Sounds by Kenney - https://kenney.nl - CC0
   Pause sound:     Interface Sounds by Kenney - https://kenney.nl/assets/interface-sounds - CC0
+  Shadow dash and slam (swish and impact):
+                   "Swishes Sound Pack", made for the game Summoning Wars
+                   https://opengameart.org/node/4693 - CC0
 
 
 ========================================================
