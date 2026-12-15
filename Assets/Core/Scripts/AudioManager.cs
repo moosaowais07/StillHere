@@ -56,12 +56,12 @@ public class AudioManager : MonoBehaviour
     [Range(0f, 1f)] public float musicVolume = 1f;
     [Range(0f, 1f)] public float sfxVolume = 1f;
 
-    const int SfxChannels = 8; 
+    const int SfxChannels = 8;
 
-    AudioSource activeMusic;         
-    float loopFadeInTimer;           
+    AudioSource activeMusic;
+    float loopFadeInTimer;
     float activeMusicVolume;
-    float activeMusicStart;   
+    float activeMusicStart;
     Coroutine musicFade;
 
     AudioSource[] sfxPool;
@@ -71,7 +71,7 @@ public class AudioManager : MonoBehaviour
     readonly Dictionary<string, AudioSource> loops = new Dictionary<string, AudioSource>();
     readonly Dictionary<string, float> loopVolumes = new Dictionary<string, float>();
 
-    
+
 
     public static void Play(string soundName, float volumeScale = 1f)
     {
@@ -88,23 +88,30 @@ public class AudioManager : MonoBehaviour
         if (Instance != null) Instance.StopLoop(soundName);
     }
 
-    
+
 
     void Awake()
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject); 
+            // Another AudioManager already came from an earlier scene and is kept alive.
+            // Before this copy is removed, give the kept one any music or sounds
+            // that only this scene's copy has (for example the End Credits music).
+            Instance.TakeMissingSettingsFrom(this);
+            Destroy(gameObject);
             return;
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        
+
         activeMusic = MakeSource(false);
 
         sfxPool = new AudioSource[SfxChannels];
         for (int i = 0; i < SfxChannels; i++) sfxPool[i] = MakeSource(false);
+
+        if (sceneMusic == null) sceneMusic = new SceneMusic[0];
+        if (sounds == null) sounds = new Sound[0];
 
         foreach (Sound s in sounds)
         {
@@ -113,6 +120,42 @@ public class AudioManager : MonoBehaviour
         }
 
         SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void TakeMissingSettingsFrom(AudioManager other)
+    {
+        var musicList = new List<SceneMusic>(sceneMusic ?? new SceneMusic[0]);
+        if (other.sceneMusic != null)
+        {
+            foreach (SceneMusic m in other.sceneMusic)
+            {
+                if (m == null || string.IsNullOrEmpty(m.sceneName) || m.music == null) continue;
+
+                int index = musicList.FindIndex(x => x != null && x.sceneName == m.sceneName);
+                if (index < 0)
+                {
+                    musicList.Add(m);
+                    Debug.Log($"AudioManager: added music for '{m.sceneName}' from that scene's AudioManager.");
+                }
+                else if (musicList[index].music == null)
+                {
+                    musicList[index] = m;
+                }
+            }
+        }
+        sceneMusic = musicList.ToArray();
+
+        var soundList = new List<Sound>(sounds ?? new Sound[0]);
+        if (other.sounds != null)
+        {
+            foreach (Sound s in other.sounds)
+            {
+                if (s == null || string.IsNullOrEmpty(s.name) || soundLookup.ContainsKey(s.name)) continue;
+                soundList.Add(s);
+                soundLookup[s.name] = s;
+            }
+        }
+        sounds = soundList.ToArray();
     }
 
     void Start()
@@ -131,7 +174,7 @@ public class AudioManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        StopAllLoops(); 
+        StopAllLoops();
         PlayMusicForScene(scene.name);
     }
 
@@ -140,7 +183,7 @@ public class AudioManager : MonoBehaviour
         AudioSource src = gameObject.AddComponent<AudioSource>();
         src.playOnAwake = false;
         src.loop = loop;
-        src.spatialBlend = 0f; 
+        src.spatialBlend = 0f;
         return src;
     }
 
@@ -150,15 +193,15 @@ public class AudioManager : MonoBehaviour
         {
             if (activeMusic.isPlaying)
             {
-                
+
                 float volume = MusicTarget();
 
-                
+
                 float remaining = activeMusic.clip.length - activeMusic.time;
                 if (loopFadeOut > 0f && remaining < loopFadeOut)
                     volume *= Mathf.Clamp01(remaining / loopFadeOut);
 
-                
+
                 if (loopFadeInTimer > 0f)
                 {
                     volume *= 1f - Mathf.Clamp01(loopFadeInTimer / loopFadeIn);
@@ -169,7 +212,7 @@ public class AudioManager : MonoBehaviour
             }
             else
             {
-                
+
                 activeMusic.time = SafeStart(activeMusic.clip, activeMusicStart);
                 activeMusic.volume = 0f;
                 loopFadeInTimer = loopFadeIn;
@@ -184,7 +227,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    
+
 
     public void PlayMusicForScene(string sceneName)
     {
@@ -197,13 +240,13 @@ public class AudioManager : MonoBehaviour
             }
         }
         Debug.Log($"AudioManager: no music set for scene '{sceneName}'. Check the Scene Name in Scene Music.");
-        PlayMusic(null, 0f); 
+        PlayMusic(null, 0f);
     }
 
     public void PlayMusic(AudioClip clip, float volume = 0.6f, float startTime = 0f)
     {
         if (clip != null && activeMusic.clip == clip && activeMusic.isPlaying)
-            return; 
+            return;
 
         if (musicFade != null) StopCoroutine(musicFade);
         musicFade = StartCoroutine(FadeMusic(clip, volume, startTime));
@@ -211,8 +254,8 @@ public class AudioManager : MonoBehaviour
 
     IEnumerator FadeMusic(AudioClip clip, float volume, float startTime)
     {
-        
-        
+
+
         AudioSource old = activeMusic;
         if (old != null)
         {
@@ -220,7 +263,7 @@ public class AudioManager : MonoBehaviour
             else Destroy(old);
         }
 
-        
+
         activeMusic = MakeSource(false);
         activeMusicVolume = volume;
         activeMusicStart = startTime;
@@ -228,7 +271,7 @@ public class AudioManager : MonoBehaviour
 
         if (clip == null)
         {
-            musicFade = null; 
+            musicFade = null;
             yield break;
         }
 
@@ -237,7 +280,7 @@ public class AudioManager : MonoBehaviour
         activeMusic.Play();
         activeMusic.time = SafeStart(clip, startTime);
 
-        
+
         for (float t = 0f; t < musicFadeTime; t += Time.unscaledDeltaTime)
         {
             activeMusic.volume = Mathf.Lerp(0f, MusicTarget(), t / musicFadeTime);
@@ -274,7 +317,7 @@ public class AudioManager : MonoBehaviour
         return activeMusicVolume * musicVolume * masterVolume;
     }
 
-    
+
 
     public void PlaySFX(string soundName, float volumeScale = 1f)
     {
@@ -291,10 +334,10 @@ public class AudioManager : MonoBehaviour
         src.PlayOneShot(clip, s.volume * volumeScale * sfxVolume * masterVolume);
     }
 
-    
+
     public void PlayLoop(string soundName)
     {
-        if (loops.ContainsKey(soundName)) return; 
+        if (loops.ContainsKey(soundName)) return;
 
         Sound s = Find(soundName);
         if (s == null || s.clips[0] == null) return;
