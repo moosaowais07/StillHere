@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Makes World 3 pitch black, whatever the lighting settings are.
-// It puts a huge black sheet over the level, with a small soft hole around Saad so
-// he can just about see himself. When Ayesha blinks, the black sheet disappears for a
-// moment and the whole room is visible. Then it goes black again.
-// Other scripts (like LightsOnInRoom in World 4) can switch the darkness off with SetDark(false).
+
+
+
+
+
 
 public class DarknessOverlay : MonoBehaviour
 {
@@ -30,12 +30,12 @@ public class DarknessOverlay : MonoBehaviour
 
     public int sortingOrder = 1000;
 
-    const float sheetSize = 60f;   // the black sheet is 60 x 60 units, much bigger than the screen
+    const float sheetSize = 60f;   
     const int textureSize = 1024;
 
     SpriteRenderer sheet;
     float darkness = 1f;
-    bool darkOn = true;            // false while another script has switched the darkness off
+    bool darkOn = true;            
 
     void Start()
     {
@@ -72,7 +72,7 @@ public class DarknessOverlay : MonoBehaviour
                 float dy = (y - half) * unitsPerPixel;
                 float distance = Mathf.Sqrt(dx * dx + dy * dy);
                 float a = Mathf.InverseLerp(visionRadius, visionRadius + visionSoftness, distance);
-                a = a * a * (3f - 2f * a); // smooth edge
+                a = a * a * (3f - 2f * a); 
                 pixels[y * textureSize + x] = new Color32(0, 0, 0, (byte)(a * 255f));
             }
         }
@@ -87,24 +87,24 @@ public class DarknessOverlay : MonoBehaviour
         sheet.sprite = sprite;
         sheet.sortingLayerName = sortingLayerName;
         sheet.sortingOrder = sortingOrder;
-        sheet.gameObject.SetActive(darkOn); // in case SetDark(false) was called before the sheet existed
+        sheet.gameObject.SetActive(darkOn); 
     }
 
     void LateUpdate()
     {
         if (sheet == null || !darkOn) return;
 
-        // Follow Saad so the hole is always around him.
+        
         if (player != null)
             sheet.transform.position = new Vector3(player.position.x, player.position.y, 0f);
 
-        // Black unless Ayesha is glowing right now.
+        
         bool lit = ayesha != null && ayesha.IsGlowing;
         darkness = Mathf.MoveTowards(darkness, lit ? 0f : 1f, fadeSpeed * Time.deltaTime);
         sheet.color = new Color(1f, 1f, 1f, darkness);
     }
 
-    // Lets other scripts switch the darkness off and on (used by World 4's arena).
+    
     public void SetDark(bool on)
     {
         darkOn = on;

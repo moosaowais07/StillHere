@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Saad stands in front of the door and presses W to go through.
-// The "Press W to go through the door" text is drawn by MazeHud (same font as the other screens).
+
+
 [RequireComponent(typeof(Collider2D))]
 public class MazeDoor : MonoBehaviour
 {
     public enum DoorType
     {
-        Wrong,  // if Leads To is empty: sends Saad back to the start of the same room
-        Right,  // if Leads To is empty: goes to the next room in the MazeManager list
-        Exit    // the Locked Door at the end: finishes World 3
+        Wrong,  
+        Right,  
+        Exit    
     }
 
     public DoorType doorType = DoorType.Wrong;
@@ -18,14 +18,14 @@ public class MazeDoor : MonoBehaviour
     [Tooltip("The room this door takes Saad to. If you fill this in, it is used instead of the Door Type.")]
     public MazeRoom leadsTo;
 
-    // Every door in the scene, so MazeHud can tell if Saad is standing at any of them.
+    
     static readonly List<MazeDoor> allDoors = new List<MazeDoor>();
 
     bool playerInside;
 
     public bool PlayerInside => playerInside;
 
-    // True while Saad is standing at any door.
+    
     public static bool PlayerAtAnyDoor
     {
         get
@@ -36,7 +36,7 @@ public class MazeDoor : MonoBehaviour
         }
     }
 
-    // Runs when you first add the script: ticks Is Trigger for you.
+    
     void Reset()
     {
         GetComponent<Collider2D>().isTrigger = true;
@@ -79,7 +79,7 @@ public class MazeDoor : MonoBehaviour
         return other.attachedRigidbody != null && other.attachedRigidbody.CompareTag("Player");
     }
 
-    // In the Scene view, draws a line from this door to the room it leads to.
+    
     void OnDrawGizmos()
     {
         if (leadsTo == null) return;

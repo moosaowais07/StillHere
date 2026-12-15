@@ -11,7 +11,7 @@ public class PanicMeter : MonoBehaviour
 
     Vignette vignette;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
 
     void Start()
     {
@@ -21,7 +21,7 @@ public class PanicMeter : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
+    
 
     void Update()
     {

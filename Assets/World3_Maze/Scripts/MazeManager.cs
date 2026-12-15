@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// Runs World 3. Put ONE of these in the scene, on an empty object called "MazeManager".
-// It keeps track of which room Saad is in, moves the camera, tells Ayesha where to
-// appear, and decides what happens when Saad uses a door.
+
+
+
 public class MazeManager : MonoBehaviour
 {
     public static MazeManager Instance { get; private set; }
@@ -34,7 +34,7 @@ public class MazeManager : MonoBehaviour
     string message = "";
     float messageTimer;
 
-    // Stats for Analytics
+    
     float worldStartTime;
     float roomStartTime;
     int wrongDoorCount;
@@ -82,7 +82,7 @@ public class MazeManager : MonoBehaviour
                 HazardHitCount = hazardHitCount,
                 RoomsVisited = roomsVisited
             });
-            AnalyticsManager.Flush(); // upload straight away so the result isn't lost
+            AnalyticsManager.Flush(); 
             if (World3Screens.Instance != null)
                 World3Screens.Instance.ShowEnd();
             else
@@ -100,7 +100,7 @@ public class MazeManager : MonoBehaviour
             });
         }
 
-        // A door that has a room dragged into "Leads To" always goes there.
+        
         if (door.leadsTo != null)
         {
             EnterRoom(door.leadsTo, false);
@@ -119,7 +119,7 @@ public class MazeManager : MonoBehaviour
         }
     }
 
-    // Used by wrong doors with no Leads To, and by pits and spikes.
+    
     public void SendBackToRoomStart(string text)
     {
         if (CurrentRoom == null) return;
@@ -127,7 +127,7 @@ public class MazeManager : MonoBehaviour
         if (!string.IsNullOrEmpty(text)) ShowMessage(text, 2f);
     }
 
-    // Called by pits and spikes (MazeHazard).
+    
     public void ReportHazardHit(string hazardType)
     {
         hazardHitCount++;
@@ -138,7 +138,7 @@ public class MazeManager : MonoBehaviour
         });
     }
 
-    // Called by a dark hand when it catches Ayesha.
+    
     public void ReportAyeshaGrabbed()
     {
         if (sendAnalytics) AnalyticsManager.Record(new W3AyeshaGrabbedEvent
@@ -168,7 +168,7 @@ public class MazeManager : MonoBehaviour
             if (room.ayeshaSpot != null)
                 ayesha.AppearAt(room.ayeshaSpot.position, room.firstGlowTime, room.blinkTime, room.darkTime);
             else
-                ayesha.Disappear(); // a lost room: she isn't here
+                ayesha.Disappear(); 
         }
 
         cameraTarget = new Vector3(room.transform.position.x, room.transform.position.y, cam.transform.position.z);
@@ -202,8 +202,8 @@ public class MazeManager : MonoBehaviour
         messageTimer = seconds;
     }
 
-    // The short message currently showing (e.g. "...this isn't the way."), or empty.
-    // Drawn on screen by MazeHud, in the same font as the other screens.
+    
+    
     public string CurrentMessage => messageTimer > 0f ? message : "";
 
     public bool WorldComplete => worldComplete;

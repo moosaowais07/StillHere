@@ -113,7 +113,7 @@ public class AutoCutscenePlayer : MonoBehaviour
 
     private void SetupAudio()
     {
-        // Smoothly fade down any leftover AudioSources from the previous scene instead of abrupt cuts
+        
         foreach (AudioSource src in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
         {
             if (src != null && src.isPlaying && src.gameObject != gameObject)
@@ -156,7 +156,7 @@ public class AutoCutscenePlayer : MonoBehaviour
         if (stopWhenDone && source != null)
         {
             source.Stop();
-            source.volume = 1f; // Restore default volume so AudioManager works normally in the next level
+            source.volume = 1f; 
         }
     }
 
@@ -173,7 +173,7 @@ public class AutoCutscenePlayer : MonoBehaviour
             {
                 float dist = Vector2.Distance(new Vector2(x, y), center) / maxDist;
                 float alpha = Mathf.Clamp01(1f - dist);
-                alpha = alpha * alpha * (3f - 2f * alpha); // smooth radial falloff
+                alpha = alpha * alpha * (3f - 2f * alpha); 
                 tex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
             }
         }
@@ -193,12 +193,12 @@ public class AutoCutscenePlayer : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920, 1080);
         canvasObj.AddComponent<GraphicRaycaster>();
 
-        // Solid Black Backdrop
+        
         GameObject rootBg = CreateUIObject("BlackBackdrop", canvasObj.transform);
         StretchFull(rootBg.GetComponent<RectTransform>());
         rootBg.AddComponent<Image>().color = Color.black;
 
-        // Animated Stage Container
+        
         GameObject containerObj = CreateUIObject("AnimatedStage", canvasObj.transform);
         artContainer = containerObj.GetComponent<RectTransform>();
         StretchFull(artContainer);
@@ -208,7 +208,7 @@ public class AutoCutscenePlayer : MonoBehaviour
         bgImage = containerObj.AddComponent<Image>();
         if (backdropSprite != null) bgImage.sprite = backdropSprite;
 
-        // Soft Radial Light Glow (replaces the solid rectangle)
+        
         GameObject beamObj = CreateUIObject("LightGlow", containerObj.transform);
         RectTransform beamRect = beamObj.GetComponent<RectTransform>();
         beamRect.sizeDelta = new Vector2(560f, 560f);
@@ -217,7 +217,7 @@ public class AutoCutscenePlayer : MonoBehaviour
         lightBeamImage.color = new Color(1f, 0.9f, 0.6f, 0f);
         lightBeamImage.raycastTarget = false;
 
-        // Saad Character Image
+        
         GameObject saadObj = CreateUIObject("SaadSprite", containerObj.transform);
         RectTransform saadRect = saadObj.GetComponent<RectTransform>();
         saadRect.sizeDelta = new Vector2(260f, 340f);
@@ -225,7 +225,7 @@ public class AutoCutscenePlayer : MonoBehaviour
         saadImage.preserveAspect = true;
         if (saadSprite != null) saadImage.sprite = saadSprite;
 
-        // Ayesha Character Image
+        
         GameObject ayeshaObj = CreateUIObject("AyeshaSprite", containerObj.transform);
         RectTransform ayeshaRect = ayeshaObj.GetComponent<RectTransform>();
         ayeshaRect.sizeDelta = new Vector2(250f, 330f);
@@ -233,18 +233,18 @@ public class AutoCutscenePlayer : MonoBehaviour
         ayeshaImage.preserveAspect = true;
         if (ayeshaSprite != null) ayeshaImage.sprite = ayeshaSprite;
 
-        // Flash Overlay (headlights/impact)
+        
         GameObject flashObj = CreateUIObject("FlashOverlay", containerObj.transform);
         StretchFull(flashObj.GetComponent<RectTransform>());
         flashOverlay = flashObj.AddComponent<Image>();
         flashOverlay.color = new Color(1f, 1f, 1f, 0f);
         flashOverlay.raycastTarget = false;
 
-        // Letterbox Bars
+        
         CreateLetterboxBar(canvasObj.transform, true);
         CreateLetterboxBar(canvasObj.transform, false);
 
-        // Header Text (TextMeshPro)
+        
         GameObject headerObj = CreateUIObject("HeaderText", canvasObj.transform);
         RectTransform headerRect = headerObj.GetComponent<RectTransform>();
         headerRect.anchorMin = new Vector2(0.1f, 0.88f);
@@ -258,7 +258,7 @@ public class AutoCutscenePlayer : MonoBehaviour
         headerText.alignment = TextAlignmentOptions.Center;
         headerText.color = new Color(0.82f, 0.78f, 0.96f, 0.95f);
 
-        // Subtitle Text (TextMeshPro)
+        
         GameObject subObj = CreateUIObject("SubtitleText", canvasObj.transform);
         RectTransform subRect = subObj.GetComponent<RectTransform>();
         subRect.anchorMin = new Vector2(0.10f, 0.03f);
@@ -272,7 +272,7 @@ public class AutoCutscenePlayer : MonoBehaviour
         subtitleText.alignment = TextAlignmentOptions.Center;
         subtitleText.color = Color.white;
 
-        // Skip Button (TextMeshPro)
+        
         GameObject skipObj = CreateUIObject("SkipButton", canvasObj.transform);
         RectTransform skipRect = skipObj.GetComponent<RectTransform>();
         skipRect.anchorMin = new Vector2(0.86f, 0.89f);
@@ -392,7 +392,7 @@ public class AutoCutscenePlayer : MonoBehaviour
                 yield return new WaitForSecondsRealtime(0.3f);
             }
 
-            // On the final slide, fade audio out together with the visual fade-out
+            
             if (i == slides.Count - 1)
             {
                 StartCoroutine(FadeAudioSource(musicSource, 0f, AudioFadeDuration));

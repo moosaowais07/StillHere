@@ -4,10 +4,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// The end of the game: "The End" fades in and out, then the credits roll up the screen.
-// A "Back to Main Menu" button is shown while the credits roll (Esc works too).
-// Hold Space to make the credits roll faster.
-// Put this on the Canvas in the EndCredits scene.
+
+
+
+
 public class EndCredits : MonoBehaviour
 {
     [Header("The End")]
@@ -36,7 +36,7 @@ public class EndCredits : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f; // the last world froze the game on its end screen
+        Time.timeScale = 1f; 
 
         if (creditsText != null && creditsFile != null)
             creditsText.text = creditsFile.text;
@@ -59,7 +59,7 @@ public class EndCredits : MonoBehaviour
 
     IEnumerator Run()
     {
-        // 1. "The End"
+        
         if (theEnd != null)
         {
             yield return Fade(theEnd, 0f, 1f);
@@ -67,7 +67,7 @@ public class EndCredits : MonoBehaviour
             yield return Fade(theEnd, 1f, 0f);
         }
 
-        // 2. Rolling credits
+        
         if (backButton != null)
             backButton.SetActive(true);
 
@@ -77,14 +77,14 @@ public class EndCredits : MonoBehaviour
         creditsText.gameObject.SetActive(true);
         RectTransform text = creditsText.rectTransform;
 
-        // Make the text box exactly as tall as all the credits.
+        
         Canvas.ForceUpdateCanvases();
         float textHeight = creditsText.preferredHeight;
         text.sizeDelta = new Vector2(text.sizeDelta.x, textHeight);
 
         float areaHeight = creditsArea.rect.height;
-        float y = -areaHeight;              // start just below the bottom of the screen
-        float endY = textHeight;            // finish when the last line has gone off the top
+        float y = -areaHeight;              
+        float endY = textHeight;            
 
         while (y < endY && !leaving)
         {
@@ -94,7 +94,7 @@ public class EndCredits : MonoBehaviour
             yield return null;
         }
 
-        // 3. The credits have finished: the Back button stays so the player can return.
+        
     }
 
     IEnumerator Fade(CanvasGroup group, float from, float to)
@@ -107,7 +107,7 @@ public class EndCredits : MonoBehaviour
         group.alpha = to;
     }
 
-    // Connect the Back to Main Menu button's On Click to this.
+    
     public void BackToMainMenu()
     {
         if (leaving) return;

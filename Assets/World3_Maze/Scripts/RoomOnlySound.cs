@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// Only lets this AudioSource be heard while Saad is in the same room.
-// Put it next to an AudioSource on an object inside a room, like the fire in the Stairwell.
+
+
 [RequireComponent(typeof(AudioSource))]
 public class RoomOnlySound : MonoBehaviour
 {

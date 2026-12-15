@@ -1,16 +1,16 @@
 using UnityEngine;
 
-// Plays a trap's frames on a loop and only hurts Saad on the "danger" frames.
-// Can also play a sound when the trap fires (e.g. the spear shooting up),
-// but only while Saad is in the same room.
+
+
+
 public class FrameTrap : MonoBehaviour
 {
-    public Sprite[] frames;           // all frames in order
-    public int[] dangerFrames;        // frame numbers where it hurts
-    public float fps = 10f;           // animation speed
-    public float waitBetween = 1.5f;  // pause between attacks
-    public float startDelay = 0f;     // offset so several traps form a wave
-    public Collider2D hitBox;         // the trigger collider
+    public Sprite[] frames;           
+    public int[] dangerFrames;        
+    public float fps = 10f;           
+    public float waitBetween = 1.5f;  
+    public float startDelay = 0f;     
+    public Collider2D hitBox;         
 
     [Tooltip("Sound to play when the trap fires, e.g. Arrow. Leave empty for no sound.")]
     public string fireSound = "";
@@ -45,7 +45,7 @@ public class FrameTrap : MonoBehaviour
         bool dangerous = System.Array.IndexOf(dangerFrames, frame) >= 0;
         hitBox.enabled = dangerous;
 
-        // The moment the trap fires (safe -> dangerous), play its sound.
+        
         if (dangerous && !wasDangerous && !string.IsNullOrEmpty(fireSound) && SaadIsInMyRoom())
             AudioManager.Play(fireSound);
 
@@ -54,7 +54,7 @@ public class FrameTrap : MonoBehaviour
 
     bool SaadIsInMyRoom()
     {
-        // If the trap isn't inside a room, just play the sound.
+        
         if (room == null || MazeManager.Instance == null) return true;
         return MazeManager.Instance.CurrentRoom == room;
     }

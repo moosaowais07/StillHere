@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Ayesha's ghost. In each room she appears next to the door that leads the right way.
-// The room is completely dark. She glows once when Saad walks in, then only blinks for
-// a split second every few seconds. The player has to remember what they saw.
-// Each room sets its own timing. In "lost" rooms she doesn't appear at all.
-//
+
+
+
+
+
 
 public class AyeshaGuide : MonoBehaviour
 {
@@ -39,7 +39,7 @@ public class AyeshaGuide : MonoBehaviour
         if (sprite != null) baseColor = sprite.color;
     }
 
-    // Called by the MazeManager when Saad enters a room where she appears.
+    
     public void AppearAt(Vector3 position, float firstGlowSeconds, float blinkSeconds, float darkSeconds)
     {
         IsPresent = true;
@@ -53,20 +53,20 @@ public class AyeshaGuide : MonoBehaviour
         firstGlowDone = false;
     }
 
-    // Called by the MazeManager when Saad enters a lost room.
+    
     public void Disappear()
     {
         IsPresent = false;
         IsGrabbed = false;
     }
 
-    // Called by a dark hand when it catches her: no more blinks until she's freed.
+    
     public void Grab()
     {
         IsGrabbed = true;
     }
 
-    // Called when Saad hits the hand away.
+    
     public void Release()
     {
         IsGrabbed = false;

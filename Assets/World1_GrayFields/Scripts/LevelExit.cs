@@ -19,7 +19,7 @@ public class LevelExit : MonoBehaviour
         if (body != null)
         {
             body.linearVelocity = Vector2.zero;
-            body.simulated = false;   // freeze the player in place
+            body.simulated = false;   
         }
         StartCoroutine(Run());
     }

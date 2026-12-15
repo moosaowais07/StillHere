@@ -82,10 +82,10 @@ public class CutsceneRouter : MonoBehaviour
 
     private IEnumerator ManageWorld4Lifecycle()
     {
-        // 1. Wait 4.5 seconds for World 4's intro title card to finish naturally
+        
         yield return new WaitForSecondsRealtime(4.5f);
 
-        // 2. If IntroScreen is still stuck covering the screen, force-hide it and unfreeze scripts
+        
         foreach (GameObject go in Resources.FindObjectsOfTypeAll<GameObject>())
         {
             if (go.scene.name == "World4_Boss" && go.name == "IntroScreen" && go.activeInHierarchy)
@@ -95,7 +95,7 @@ public class CutsceneRouter : MonoBehaviour
         }
         Time.timeScale = 1f;
 
-        // 3. Watch for World 4's CompleteScreen to activate at the end of the fight
+        
         GameObject completeScreen = null;
         while (completeScreen == null)
         {
@@ -115,7 +115,7 @@ public class CutsceneRouter : MonoBehaviour
             yield return null;
         }
 
-        // 4. Let CompleteScreen display for 2.5s, then jump to Cutscene_Ending
+        
         yield return new WaitForSecondsRealtime(2.5f);
         previousScene = "Cutscene_Ending";
         SceneManager.LoadScene("Cutscene_Ending");

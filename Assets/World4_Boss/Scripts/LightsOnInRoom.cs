@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Put this on a room (next to its MazeRoom). While Saad is in that room, the darkness is off.
+
 [RequireComponent(typeof(MazeRoom))]
 public class LightsOnInRoom : MonoBehaviour
 {

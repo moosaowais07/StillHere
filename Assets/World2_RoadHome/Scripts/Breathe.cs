@@ -15,7 +15,7 @@ public class Breathe : MonoBehaviour
 
     PanicMeter panicMeter;
     float normalFixedDelta;
-    bool wasHolding; // was L held last frame? Used to start and stop the breathing sound once
+    bool wasHolding; 
 
     void Start()
     {
@@ -54,7 +54,7 @@ public class Breathe : MonoBehaviour
 
         Time.fixedDeltaTime = normalFixedDelta * Time.timeScale;
 
-        // Breathing sound: start when L is first held, stop when it's let go.
+        
         if (holding && !wasHolding) AudioManager.Loop("Breathe");
         if (!holding && wasHolding) AudioManager.StopLooping("Breathe");
         wasHolding = holding;

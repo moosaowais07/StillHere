@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// A dark hand that comes out of the wall and tries to grab Ayesha.
-// If it reaches her, her light goes out. Saad hits it (J) to make it let go and pull back.
-// It only reaches for her when she is in the same room (within "Reach Range").
+
+
+
 public class DarkHand : MonoBehaviour, IHittable
 {
     public AyeshaGuide ayesha;
@@ -40,7 +40,7 @@ public class DarkHand : MonoBehaviour, IHittable
     {
         if (ayesha == null) return;
 
-        // Ayesha isn't in this part of the house (Saad is in a lost room): pull back and wait.
+        
         if (!ayesha.IsPresent && state != State.PullingBack && state != State.Waiting)
         {
             if (state == State.Holding) ayesha.Release();
@@ -70,7 +70,7 @@ public class DarkHand : MonoBehaviour, IHittable
                 break;
 
             case State.Holding:
-                // If Ayesha has moved to another room, let go.
+                
                 if (Vector3.Distance(transform.position, target) > grabDistance * 3f)
                 {
                     ayesha.Release();
@@ -89,7 +89,7 @@ public class DarkHand : MonoBehaviour, IHittable
         }
     }
 
-    // Called by the player's attack.
+    
     public void Hit()
     {
         if (state == State.Holding) ayesha.Release();

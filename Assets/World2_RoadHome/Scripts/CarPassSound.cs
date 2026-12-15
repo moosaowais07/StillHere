@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Put this on any car or truck prefab, together with an AudioSource that has the car-passing clip.
-// It starts the sound at the right moment, so the loudest part of the clip
-// plays exactly when the vehicle drives past Saad.
-// It works out the vehicle's speed from how it actually moves, so it works for every vehicle,
-// whatever script moves it, in either direction, and even while the game is paused by a screen.
+
+
+
+
+
 [RequireComponent(typeof(AudioSource))]
 public class CarPassSound : MonoBehaviour
 {
@@ -30,12 +30,12 @@ public class CarPassSound : MonoBehaviour
         source = GetComponent<AudioSource>();
         source.playOnAwake = false;
         source.loop = false;
-        source.spatialBlend = 0f; // 2D: the timing does the work
+        source.spatialBlend = 0f; 
     }
 
-    // Cars and trucks come from an object pool, so the same truck is used again and again.
-    // Start() only runs the first time, so everything is reset here instead,
-    // every time the vehicle is taken out of the pool.
+    
+    
+    
     void OnEnable()
     {
         started = false;
@@ -66,8 +66,8 @@ public class CarPassSound : MonoBehaviour
             if (saad == null) return;
         }
 
-        // How fast the vehicle is really moving (measured, so any vehicle works).
-        // Real time is used, so this still works if a screen has paused the game.
+        
+        
         float dt = Time.unscaledDeltaTime;
         if (!hasLastPosition || dt <= 0f)
         {
@@ -80,11 +80,11 @@ public class CarPassSound : MonoBehaviour
 
         float saadSpeedX = saadBody != null ? saadBody.linearVelocity.x : 0f;
 
-        // Gap between them, and how fast that gap is closing (positive = getting closer).
+        
         float gap = transform.position.x - saad.position.x;
 
-        // Safety net: the vehicle has just gone past Saad and somehow never started its sound.
-        // Play from the loudest point so it is never silent, and say why in the Console.
+        
+        
         if (hasLastGap && Mathf.Sign(gap) != Mathf.Sign(lastGap))
         {
             Debug.LogWarning($"CarPassSound: '{name}' passed '{saad.name}' before its sound started " +
@@ -96,7 +96,7 @@ public class CarPassSound : MonoBehaviour
         hasLastGap = true;
         float closingSpeed = -Mathf.Sign(gap) * (vehicleSpeedX - saadSpeedX);
 
-        // Very close already (for example a truck that appears right next to Saad): play now.
+        
         if (Mathf.Abs(gap) <= alwaysPlayWithin)
         {
             Play(Mathf.Clamp(passTime - Mathf.Abs(gap) / Mathf.Max(closingSpeed, 1f), 0f, passTime));
@@ -104,12 +104,12 @@ public class CarPassSound : MonoBehaviour
         }
 
         if (closingSpeed <= 0.1f)
-            return; // not getting closer right now
+            return; 
 
         float timeToReachSaad = Mathf.Abs(gap) / closingSpeed;
 
-        // Start the clip so its loudest moment lands when the vehicle reaches Saad.
-        // If it's already close, skip into the clip by the right amount.
+        
+        
         if (timeToReachSaad <= passTime)
             Play(passTime - timeToReachSaad);
     }
@@ -122,15 +122,15 @@ public class CarPassSound : MonoBehaviour
         started = true;
     }
 
-    // Called just before the vehicle is removed (for example by the ending cutscene).
-    // Moves the sound onto its own object so it keeps playing after the vehicle is gone.
+    
+    
     public void LeaveSoundBehind(float maxDistance)
     {
         if (source == null) source = GetComponent<AudioSource>();
         if (source == null || source.clip == null) return;
         if (saad == null) FindSaad();
         if (saad == null || Mathf.Abs(transform.position.x - saad.position.x) > maxDistance) return;
-        if (started && !source.isPlaying) return; // its sound already finished
+        if (started && !source.isPlaying) return; 
 
         float playFrom = source.isPlaying ? source.time : passTime;
 
@@ -148,7 +148,7 @@ public class CarPassSound : MonoBehaviour
         started = true;
     }
 
-    // Follows the AudioManager's volume sliders if there is one.
+    
     float GameSfxVolume()
     {
         if (AudioManager.Instance == null) return 1f;

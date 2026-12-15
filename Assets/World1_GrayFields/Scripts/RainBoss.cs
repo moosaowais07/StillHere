@@ -34,7 +34,7 @@ public class RainBoss : MonoBehaviour
             return;
         }
 
-        // Move the cloud left, right, up and down
+        
         float x = startPosition.x +
             Mathf.Sin(Time.time * moveSpeed) * horizontalDistance;
 
@@ -43,7 +43,7 @@ public class RainBoss : MonoBehaviour
 
         transform.position = new Vector3(x, y, startPosition.z);
 
-        // Start attacking when Saad gets close
+        
         if (player != null)
         {
             float distance = Vector2.Distance(
@@ -68,7 +68,7 @@ public class RainBoss : MonoBehaviour
     {
         if (rainPrefab != null)
         {
-            // Random horizontal position underneath the cloud
+            
             float randomX = Random.Range(-1.5f, 1.5f);
 
             Vector3 rainPosition = new Vector3(

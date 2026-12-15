@@ -1,9 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
-// A simple stand in for Saad, so World 3 can be tested before
-// player prefab is ready. we can swap it for his prefab later.
-//
+
+
+
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
@@ -50,7 +50,7 @@ public class PlaceholderPlayer : MonoBehaviour
         if (MazeInput.AttackPressed()) Attack();
     }
 
-    // Checks for any solid collider just under the player's feet.
+    
     bool IsGrounded()
     {
         Bounds b = col.bounds;
@@ -98,7 +98,7 @@ public class PlaceholderPlayer : MonoBehaviour
 #endif
     }
 
-    // Draws the attack area in the Scene view so you can see it.
+    
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// The main menu. Put this on the Canvas in the MainMenu scene and connect the buttons to
-// Play, ShowCredits, HideCredits and Quit (in each Button's On Click list).
+
+
 public class MainMenu : MonoBehaviour
 {
     [Tooltip("The exact name of World 1's scene.")]
@@ -28,7 +28,7 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f; // in case we came back from a paused game
+        Time.timeScale = 1f; 
 
         if (creditsPanel != null)
             creditsPanel.SetActive(false);
@@ -45,7 +45,7 @@ public class MainMenu : MonoBehaviour
 
     void Update()
     {
-        // Esc closes the credits.
+        
         if (creditsPanel != null && creditsPanel.activeSelf && Input.GetKeyDown(KeyCode.Escape))
             HideCredits();
     }
@@ -84,7 +84,7 @@ public class MainMenu : MonoBehaviour
     {
         if (creditsPanel != null) creditsPanel.SetActive(true);
 
-        // Jump back to the top of the credits.
+        
         if (creditsScroll != null)
         {
             Canvas.ForceUpdateCanvases();
@@ -101,7 +101,7 @@ public class MainMenu : MonoBehaviour
     {
         Application.Quit();
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false; // so Quit also works when testing in Unity
+        UnityEditor.EditorApplication.isPlaying = false; 
 #endif
     }
 }

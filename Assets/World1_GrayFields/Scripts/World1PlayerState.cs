@@ -33,7 +33,7 @@ namespace GrayFields
             body = GetComponent<Rigidbody2D>();
 
             if (endScreen != null)
-                endScreen.gameObject.SetActive(false); // hidden until the world is complete
+                endScreen.gameObject.SetActive(false); 
         }
 
         private IEnumerator Start()
@@ -161,12 +161,12 @@ namespace GrayFields
             StartCoroutine(ShowEndThenLoad());
         }
 
-        // World 1 Complete screen first, then load the Post-World 1 cutscene scene.
+        
         private IEnumerator ShowEndThenLoad()
         {
             yield return new WaitForSecondsRealtime(1f);
 
-            // 1. Fade in the "World 1 Complete" screen and let the player read it.
+            
             if (endScreen != null)
             {
                 endScreen.gameObject.SetActive(true);
@@ -182,7 +182,7 @@ namespace GrayFields
                 endScreen.gameObject.SetActive(false);
             }
 
-            // 2. Load Cutscene_PostWorld1 directly (old inline highway cutscene removed).
+            
             yield return LoadRoadHome(0f);
         }
 

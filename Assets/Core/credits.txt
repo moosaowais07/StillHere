@@ -94,9 +94,14 @@ Dark hands (World 3)
   License:  CC BY-SA 4.0 (name-your-price/free download)
   Used for: World 1 cloud layers and storm-cloud variants
 
-  Original World 1 artwork: Gray Fields backdrop, clouds, lightning, and enemy
-  particle artwork were created or edited for this project
-  by the team.
+  Pack:     Free Pixel Art Backgrounds for Games (Forest)
+  Artist:   SpritePilot
+  Link:     https://spritepilot.com/free-game-assets/backgrounds
+  License:  CC0 1.0 (free for commercial and non-commercial use)
+  Used for: World 1 forest backdrop
+
+  Original World 1 artwork: clouds, lightning, and enemy particle artwork were
+  created or edited for this project by the team.
 
 [WORLD 2: THE ROAD HOME]
 

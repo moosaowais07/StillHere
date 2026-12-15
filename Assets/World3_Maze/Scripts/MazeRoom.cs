@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// The camera moves to this object's position when Saad enters the room.
+
 public class MazeRoom : MonoBehaviour
 {
     [Tooltip("Where Saad appears when he enters this room (and where he goes back to after a pit or spikes).")]
@@ -18,7 +18,7 @@ public class MazeRoom : MonoBehaviour
     [Tooltip("Seconds of total darkness between blinks. Set to 0 to keep her lit the whole time.")]
     public float darkTime = 4f;
 
-    //Draws helper shapes in the Scene view so you can see the room's points.
+    
     void OnDrawGizmos()
     {
         Gizmos.color = ayeshaSpot != null ? new Color(0.3f, 0.6f, 1f, 0.6f) : new Color(1f, 0.3f, 0.3f, 0.6f);

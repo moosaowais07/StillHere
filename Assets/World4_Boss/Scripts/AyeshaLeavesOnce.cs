@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// World 4 door room: Ayesha glows once next to the right door, then fades away for good.
+
 public class AyeshaLeavesOnce : MonoBehaviour
 {
     public AyeshaGuide ayesha;
@@ -14,7 +14,7 @@ public class AyeshaLeavesOnce : MonoBehaviour
         if (ayesha == null) ayesha = FindFirstObjectByType<AyeshaGuide>();
         if (ayesha == null) yield break;
 
-        yield return new WaitForSeconds(glowTime); // also waits while the intro screen is showing
+        yield return new WaitForSeconds(glowTime); 
 
         SpriteRenderer[] sprites = ayesha.GetComponentsInChildren<SpriteRenderer>();
         Color[] original = new Color[sprites.Length];
@@ -32,6 +32,6 @@ public class AyeshaLeavesOnce : MonoBehaviour
         }
 
         ayesha.Disappear();
-        for (int i = 0; i < sprites.Length; i++) sprites[i].color = original[i]; // ready if she returns at the end
+        for (int i = 0; i < sprites.Length; i++) sprites[i].color = original[i]; 
     }
 }

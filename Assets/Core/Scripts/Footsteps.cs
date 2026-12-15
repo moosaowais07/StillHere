@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// Plays footstep sounds while Saad walks on the ground.
-// Put it on Saad. Set Sound Name to "Footstep" (inside the house) or "FootstepGrass" (outside).
-// The name must match a sound in the AudioManager's Sounds list.
+
+
+
 [RequireComponent(typeof(Rigidbody2D))]
 public class Footsteps : MonoBehaviour
 {
@@ -26,11 +26,11 @@ public class Footsteps : MonoBehaviour
     {
         Vector2 v = body.linearVelocity;
 
-        // Walking = moving sideways and not jumping or falling.
+        
         bool walking = Mathf.Abs(v.x) > minSpeed && Mathf.Abs(v.y) < 0.1f;
         if (!walking)
         {
-            timer = 0f; // the first step plays straight away when he starts walking again
+            timer = 0f; 
             return;
         }
 

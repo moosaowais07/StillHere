@@ -43,7 +43,7 @@ public class Ending : MonoBehaviour
 
     IEnumerator EndSequence(GameObject player)
     {
-        // Let nearby cars and the last truck finish their passing sound before they are removed.
+        
         foreach (CarPassSound pass in FindObjectsByType<CarPassSound>(FindObjectsSortMode.None))
             pass.LeaveSoundBehind(keepSoundWithin);
 

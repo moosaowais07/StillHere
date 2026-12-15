@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Drives Saad's movement animations from his Rigidbody and plays punches on request.
 
-//   Speed          (Float)  how fast he's moving left/right
-//   VerticalSpeed  (Float)  going up (+) or falling (-)
-//   IsGrounded     (Bool)   standing on something
+
+
+
+
 [RequireComponent(typeof(Animator))]
 public class SaadAnimator : MonoBehaviour
 {
@@ -50,7 +50,7 @@ public class SaadAnimator : MonoBehaviour
         Vector2 v = body.velocity;
 #endif
 
-        // A moving platform can carry Saad even when he is standing still.
+        
         float horizontalSpeed = grayFieldsMovement != null && grayFieldsMovement.isActiveAndEnabled
             ? grayFieldsMovement.HorizontalMoveSpeed
             : v.x;
@@ -63,7 +63,7 @@ public class SaadAnimator : MonoBehaviour
         animator.SetFloat("VerticalSpeed", verticalSpeed);
         animator.SetBool("IsGrounded", grounded);
 
-        // Face the direction he's moving under his own control.
+        
         if (sprite != null)
         {
             if (horizontalSpeed > 0.05f) sprite.flipX = artFacesLeft;
@@ -71,7 +71,7 @@ public class SaadAnimator : MonoBehaviour
         }
     }
 
-    //tests if there is anything solid under feet
+    
     bool IsGrounded()
     {
         if (col == null) return true;

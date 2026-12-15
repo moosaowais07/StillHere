@@ -1,16 +1,16 @@
 using System.Collections;
 using UnityEngine;
 
-// Hangs on the ceiling, flashes a warning, then drops an arrow. Repeats forever.
-// It only fires while Saad is in the same room, so you never hear it from other rooms.
+
+
 public class ArrowShooter : MonoBehaviour
 {
     public GameObject arrowPrefab;
     public Transform firePoint;
-    public float interval = 2f;      // time between arrows
-    public float startDelay = 0f;    // offset so shooters don't fire together
-    public Sprite[] warningFrames;   // shooter frames to play before firing
-    public float warningTime = 0.6f; // how long the warning lasts
+    public float interval = 2f;      
+    public float startDelay = 0f;    
+    public Sprite[] warningFrames;   
+    public float warningTime = 0.6f; 
 
     MazeRoom room;
 
@@ -25,13 +25,13 @@ public class ArrowShooter : MonoBehaviour
 
         while (true)
         {
-            // Wait here until Saad is in this room.
+            
             while (!SaadIsInMyRoom())
                 yield return null;
 
             yield return new WaitForSeconds(startDelay);
 
-            // Keep firing while he stays in the room.
+            
             while (SaadIsInMyRoom())
             {
                 if (warningFrames.Length > 0)
@@ -48,7 +48,7 @@ public class ArrowShooter : MonoBehaviour
                     yield return new WaitForSeconds(warningTime);
                 }
 
-                if (SaadIsInMyRoom()) // he might have left during the warning
+                if (SaadIsInMyRoom()) 
                 {
                     Instantiate(arrowPrefab, firePoint.position, Quaternion.identity, transform.parent);
                     AudioManager.Play("Arrow");

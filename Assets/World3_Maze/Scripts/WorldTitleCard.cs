@@ -1,8 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
-// Shows the world title card when the scene starts, then fades it away.
-// The game is paused while the card is on screen.
+
+
 [RequireComponent(typeof(CanvasGroup))]
 public class WorldTitleCard : MonoBehaviour
 {
@@ -41,6 +41,6 @@ public class WorldTitleCard : MonoBehaviour
 
     void OnDisable()
     {
-        if (pauseGame) Time.timeScale = 1f; // never leave the game frozen
+        if (pauseGame) Time.timeScale = 1f; 
     }
 }

@@ -26,7 +26,7 @@ public class PlayerHealth : MonoBehaviour
         checkpointPosition = Vector3.zero;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
 
     void Start()
     {
@@ -60,7 +60,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (dead || Time.time < invincibleUntil) return;
 
-        AudioManager.Play("Hurt"); // only plays when the hit actually counts
+        AudioManager.Play("Hurt"); 
 
         currentOrbs--;
         invincibleUntil = Time.time + invincibleTime;

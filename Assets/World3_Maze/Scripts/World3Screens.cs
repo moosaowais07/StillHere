@@ -2,11 +2,11 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// World 3 screens:
-// - the intro title card when World 3 starts
-// - the "Not yet" screen when Saad hits a hazard
-// - the end screen when Saad opens the exit door
-// The game is paused while any of these is showing.
+
+
+
+
+
 public class World3Screens : MonoBehaviour
 {
     public static World3Screens Instance { get; private set; }
@@ -51,7 +51,7 @@ public class World3Screens : MonoBehaviour
         yield return Paused(PlayIntro());
     }
 
-    // Same as World 1: the title slowly grows for 3 seconds, then the screen fades out.
+    
     IEnumerator PlayIntro()
     {
         const float holdTime = 3f;
@@ -78,7 +78,7 @@ public class World3Screens : MonoBehaviour
         introScreen.gameObject.SetActive(false);
     }
 
-    // Called by MazeHazard when Saad touches a pit, spikes or any trap.
+    
     public void HazardHit()
     {
         if (screenShowing)
@@ -105,22 +105,22 @@ public class World3Screens : MonoBehaviour
     void SendBack()
     {
         if (MazeManager.Instance != null)
-            MazeManager.Instance.SendBackToRoomStart(""); // the NotYet screen already said it
+            MazeManager.Instance.SendBackToRoomStart(""); 
     }
 
-    // Called by MazeManager when Saad opens the exit door.
+    
     public void ShowEnd()
     {
-        StopAllCoroutines(); // stop the intro or NotYet if one is still running
+        StopAllCoroutines(); 
         if (introScreen != null)
             introScreen.gameObject.SetActive(false);
         if (notYetScreen != null)
             notYetScreen.SetActive(false);
 
         screenShowing = true;
-        Time.timeScale = 0f; // the world is finished, so everything stays still
+        Time.timeScale = 0f; 
 
-        // Fade to the ending music, if one is set.
+        
         if (endMusic != null && AudioManager.Instance != null)
             AudioManager.Instance.PlayMusic(endMusic, endMusicVolume);
 
@@ -148,7 +148,7 @@ public class World3Screens : MonoBehaviour
         }
     }
 
-    // Freezes the game while a screen is showing, then unfreezes it.
+    
     IEnumerator Paused(IEnumerator screen)
     {
         screenShowing = true;
@@ -164,6 +164,6 @@ public class World3Screens : MonoBehaviour
     {
         if (Instance == this)
             Instance = null;
-        Time.timeScale = 1f; // never leave the game frozen
+        Time.timeScale = 1f; 
     }
 }

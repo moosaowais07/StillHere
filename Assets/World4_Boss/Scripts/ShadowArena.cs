@@ -89,8 +89,8 @@ public sealed class ShadowArena : MonoBehaviour
         SpawnMemories();
     }
 
-    // Creates the shadow from the prefab, which is set up in the editor
-    // (sprite, dissolve material, collider, animator, smoke effect and so on).
+    
+    
     private void SpawnShadowFromPrefab()
     {
         GameObject enemy = Instantiate(shadowPrefab, transform);
@@ -109,7 +109,7 @@ public sealed class ShadowArena : MonoBehaviour
             return;
         }
 
-        // Always draw just behind Saad, whatever sorting layer he uses.
+        
         var playerSprite = combatMovement.GetComponent<SpriteRenderer>();
         sprite.sortingLayerID = playerSprite.sortingLayerID;
         sprite.sortingOrder = playerSprite.sortingOrder - 1;
@@ -117,7 +117,7 @@ public sealed class ShadowArena : MonoBehaviour
         shadow.Initialize(this, playerBody, body, sprite, animation);
     }
 
-    // The old way: builds the shadow piece by piece in code. Only used if no prefab is set.
+    
     private void BuildShadowInCode()
     {
         var playerSprite = combatMovement.GetComponent<SpriteRenderer>();
@@ -129,7 +129,7 @@ public sealed class ShadowArena : MonoBehaviour
         enemy.transform.localPosition = new Vector3(3.7f, -2.56f, 0f);
         var sprite = enemy.AddComponent<SpriteRenderer>();
         sprite.sprite = playerSprite.sprite;
-        // Use the dissolve material if one is set, so the shadow can break apart at the end.
+        
         sprite.sharedMaterial = dissolveMaterial != null ? dissolveMaterial : playerSprite.sharedMaterial;
         sprite.sortingLayerID = playerSprite.sortingLayerID;
         sprite.sortingOrder = playerSprite.sortingOrder - 1;
@@ -200,7 +200,7 @@ public sealed class ShadowArena : MonoBehaviour
         StartCoroutine(EndingSequence());
     }
 
-    // The shadow dissolves into light, there is a short quiet pause, then the end screen.
+    
     private IEnumerator EndingSequence()
     {
         ReflectionDissolve dissolve = shadow != null ? shadow.GetComponent<ReflectionDissolve>() : null;
@@ -211,7 +211,7 @@ public sealed class ShadowArena : MonoBehaviour
         }
         else if (shadow != null)
         {
-            shadow.gameObject.SetActive(false); // no dissolve set up: just remove it like before
+            shadow.gameObject.SetActive(false); 
         }
 
         screens.ShowEnd();

@@ -7,7 +7,7 @@ public class Checkpoint: MonoBehaviour
     public SpriteRenderer flame;
     bool lit;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
 
     void Start()
     {

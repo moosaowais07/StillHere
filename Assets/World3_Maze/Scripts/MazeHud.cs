@@ -1,12 +1,12 @@
 using TMPro;
 using UnityEngine;
 
-// Shows World 3's on-screen texts in the same font as the other screens:
-//   - "Follow Ayesha." in the top corner
-//   - "Press W to go through the door" while Saad stands at a door
-//   - short messages like "...this isn't the way."
-// They are hidden while the intro, "Not yet" or end screen is showing, and while the game is paused.
-// Put this on the Canvas and drag the three texts in.
+
+
+
+
+
+
 public class MazeHud : MonoBehaviour
 {
     public TMP_Text hintText;

@@ -3,10 +3,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
-//   Move:  A / D  or  Left / Right arrows
-//   Jump:  Space
-//   Use a door:  W  or  Up arrow
-//   Attack:  J
+
+
+
+
 public static class MazeInput
 {
     public static float Horizontal()

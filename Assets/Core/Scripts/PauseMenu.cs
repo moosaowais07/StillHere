@@ -4,26 +4,26 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-// Pause menu for every world (press Esc). It creates itself after the first scene loads,
-// so it doesn't need to be placed in any scene. It's a singleton and survives between scenes.
-//
-// If there is a prefab called "PauseScreen" inside a folder named "Resources",
-// that prefab is used, so the pause screen can match the other screens (same font and colours).
-// The prefab needs buttons named exactly "Resume", "Restart" and "MainMenu",
-// and can have a child called "Pause Panel" (the part that is shown and hidden).
-// If there is no prefab, a simple pause screen is built in code like before.
+
+
+
+
+
+
+
+
 public sealed class PauseMenu : MonoBehaviour
 {
     public static bool IsPaused { get; private set; }
     private const string MenuSceneName = "MainMenu";
-    // Scenes where Esc should NOT open the pause menu.
+    
     private static readonly string[] NoPauseScenes = { "MainMenu", "EndCredits" };
     private static PauseMenu instance;
     private GameObject panel;
     private bool paused;
 
-    // Runs once when the game starts. If the game starts on the main menu, the pause menu
-    // is created later, as soon as the first world loads.
+    
+    
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
     {
@@ -76,19 +76,19 @@ public sealed class PauseMenu : MonoBehaviour
         if (panel != null)
             panel.SetActive(false);
 
-        EnsureEventSystem(); // a new world might not have one, and buttons need it
+        EnsureEventSystem(); 
     }
 
     private void Update()
     {
-        // No pausing on the main menu or the end credits.
+        
         if (IsNoPauseScene(SceneManager.GetActiveScene().name))
             return;
 
         if (Input.GetKeyDown(KeyCode.Escape))
             SetPaused(!paused);
 
-        // Keep the game frozen while paused, even if another script tries to unfreeze it.
+        
         if (paused)
             Time.timeScale = 0f;
     }
@@ -106,13 +106,13 @@ public sealed class PauseMenu : MonoBehaviour
         }
         else
         {
-            // If an intro, "Not yet" or end screen is still showing, stay frozen; otherwise carry on.
+            
             bool screenShowing = World3Screens.Instance != null && World3Screens.Instance.ScreenShowing;
             Time.timeScale = screenShowing ? 0f : 1f;
         }
     }
 
-    // ---------- Pause screen from the prefab (matches the other screens) ----------
+    
 
     private bool BuildFromPrefab()
     {
@@ -124,7 +124,7 @@ public sealed class PauseMenu : MonoBehaviour
         GameObject ui = Instantiate(prefab, transform);
         ui.name = "PauseScreen";
 
-        // Always draw (and take clicks) on top of every other screen.
+        
         Canvas canvas = ui.GetComponentInChildren<Canvas>(true);
         if (canvas != null)
         {
@@ -170,7 +170,7 @@ public sealed class PauseMenu : MonoBehaviour
         return null;
     }
 
-    // ---------- Simple pause screen built in code (used if there is no prefab) ----------
+    
 
     private void BuildUi()
     {

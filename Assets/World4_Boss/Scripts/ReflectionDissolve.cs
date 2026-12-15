@@ -1,9 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
-// Makes Saad's reflection dissolve into light, using the ReflectionDissolve shader graph.
-// Put this on the reflection (the object with the SpriteRenderer that uses the dissolve material).
-// Call Play() when Saad accepts his reflection at the end of the boss fight.
+
+
+
 [RequireComponent(typeof(SpriteRenderer))]
 public class ReflectionDissolve : MonoBehaviour
 {
@@ -23,7 +23,7 @@ public class ReflectionDissolve : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         block = new MaterialPropertyBlock();
-        SetDissolve(0f); // start fully visible
+        SetDissolve(0f); 
     }
 
     public void Play()
@@ -35,7 +35,7 @@ public class ReflectionDissolve : MonoBehaviour
 
     IEnumerator Dissolve()
     {
-        // Real time, so it still plays if the game is frozen on an end screen.
+        
         for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
         {
             SetDissolve(t / duration);
@@ -54,7 +54,7 @@ public class ReflectionDissolve : MonoBehaviour
         sr.SetPropertyBlock(block);
     }
 
-    // Right-click the component in the Inspector during Play to test it.
+    
     [ContextMenu("Test Dissolve")]
     void TestDissolve()
     {
