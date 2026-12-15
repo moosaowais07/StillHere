@@ -2,8 +2,8 @@ STILL HERE - CREDITS
 CS 319: Introduction to Game Design and Development, Habib University
 
 TEAM
-Hamza   - Core (player, health, checkpoints) and World 1: The Gray Fields
-Zoraiz  - World 2: The Road Home
+Zoraiz   - Core (player, health, checkpoints) and World 1: The Gray Fields
+Hamza  - World 2: The Road Home, aesthetics (Screens)
 Moosa   - World 3: The Maze of Home, audio system
 All     - World 4: Where the Silence Ends
 
@@ -98,19 +98,46 @@ Dark hands (World 3)
   particle artwork were created or edited for this project
   by the team.
 
-[ZORAIZ: add World 2 art packs here]
-  Pack:
-  Artist:
-  Link:
-  License:
-  Used for:
+[WORLD 2: THE ROAD HOME]
+
+  Pack:     80s Pixel Cars Pack - Retro Vehicle Sprites (64x32)
+  Artist:   JackBurton84
+  Link:     https://jackburton84.itch.io/80s-pixel-cars-pack-retro-vehicle-sprites
+  License:  Free for personal and commercial use; modification allowed;
+            no resale or redistribution, as-is or modified; attribution
+            appreciated.
+  Used for: Traffic cars, trucks, police cars, the family car and the van
+
+  Pack:     Free City Backgrounds Pixel Art ("city 1")
+  Artist:   CraftPix.net
+  Link:     https://craftpix.net/freebies/
+  License:  CraftPix file licence (https://craftpix.net/file-licenses/)
+  Used for: Parallax night-city background and sky
+
+  Pack:     Red Brick Wall - Pixel Art
+  Artist:   Camotim (mrlleok)
+  Link:     https://mrlleok.itch.io/red-brick-wall-pixel-art
+  License:  No licence terms stated on the page; credited as the artist
+            requests ("Credits: Camotim (mrlleok)").
+  Used for: Brick wall at the start of the road
+
+  Characters: Character Animation Asset Pack by Mucho Pixels (see above)
+
+  Font:     Bitcount Grid Double (Cursive)
+  Source:   Google Fonts
+  Link:     https://fonts.google.com/specimen/Bitcount+Grid+Double
+  License:  SIL Open Font License 1.1
+  Used for: Title cards and the Not Yet and Complete screens
+
+  Original World 2 work: the accident scene, rain, smoke and light effects,
+  police lights, health orbs, UI screens and the World 2 scripts were made
+  by the team using the assets above.
 
 Made by the team
   - Darkness / circle-of-sight effect (generated in code)
   - Glows around traps, pits and the exit door
   - Stairwell staircase (built from the stair piece in the house tileset)
   - Start, "Not yet" and end screens
-
 
 ========================================================
 MUSIC
@@ -152,10 +179,11 @@ SOUND EFFECTS
 FONTS
 ========================================================
 
-[Add the pixel font used on the title and end screens]
-  Font:
-  Link:
-  License:
+  Font:     Bitcount Grid Double (Cursive)
+  Source:   Google Fonts
+  Link:     https://fonts.google.com/specimen/Bitcount+Grid+Double
+  License:  SIL Open Font License 1.1
+  Used for: Title cards and the Not Yet and Complete screens
 
 
 ========================================================
