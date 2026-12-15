@@ -61,6 +61,10 @@ MonoBehaviour:
     music: {fileID: 8300000, guid: 0dc6eb25bbddda843806473b2404ed14, type: 3}
     volume: 0.6
     startTime: 161
+  - sceneName: MainMenu
+    music: {fileID: 8300000, guid: dfb6f9436fd85ab40831fabd076a359f, type: 3}
+    volume: 0.6
+    startTime: 0
   - sceneName: EndCredits
     music: {fileID: 8300000, guid: 772a786899c87f24f85516a26f5e20a4, type: 3}
     volume: 0.6

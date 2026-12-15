@@ -1297,12 +1297,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
       propertyPath: sceneMusic.Array.size
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
       propertyPath: sceneMusic.Array.data[4].music
       value: 
       objectReference: {fileID: 8300000, guid: dfb6f9436fd85ab40831fabd076a359f, type: 3}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sceneMusic.Array.data[5].music
+      value: 
+      objectReference: {fileID: 8300000, guid: 772a786899c87f24f85516a26f5e20a4, type: 3}
     - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
       propertyPath: sceneMusic.Array.data[4].volume
       value: 0.6
@@ -1314,6 +1318,10 @@ PrefabInstance:
     - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
       propertyPath: sceneMusic.Array.data[4].startTime
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sceneMusic.Array.data[5].sceneName
+      value: EndCredits
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

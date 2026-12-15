@@ -23,6 +23,7 @@ World 4: Where the Silence Ends
 
 Scott Buckley
 "The Weight of Air - Katabasis I"
+"The Weight of Air - Katabasis II"
 "Nightfall"
 "Monomyth - The Spaces Between"
 "Monomyth - The Encounter"
@@ -40,7 +41,16 @@ Traps - BDragon1727
 Storeroom tiles - Guardian
 Night sky - Shiroze
 Dark hands - alberobello
-Effects - matheusgg99
+Platforms and slam dust - Kenney
+Tea memories - Paper Pluto
+Lantern - karsiori
+Checkpoints - Polar_34
+Clouds - Kekaiyo, CC BY-SA 4.0
+Forest background - SpritePilot
+Cars and trucks - JackBurton84
+City background - CraftPix.net
+Brick wall - Camotim (mrlleok)
+Shockwaves - MatheusGG28
 
 
 
@@ -52,7 +62,15 @@ Arrow shot - dorkster, CC BY-SA 3.0
 Hurt sounds - EZduzziteh
 Doors - qubodup
 Rain - alxl
+Fire - OpenGameArt
+Shadow swishes and impacts - Swishes Sound Pack, OpenGameArt
 Jump, footsteps, punches and interface sounds - Kenney
+
+
+
+<size=120%><b>FONT</b></size>
+
+Bitcount Grid Double - Google Fonts, SIL Open Font License
 
 
 

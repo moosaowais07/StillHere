@@ -1,0 +1,226 @@
+STILL HERE - CREDITS
+CS 319: Introduction to Game Design and Development, Habib University
+
+TEAM
+Zoraiz   - Core (player, health, checkpoints) and World 1: The Gray Fields
+Hamza  - World 2: The Road Home, aesthetics (Screens)
+Moosa   - World 3: The Maze of Home, audio system
+All     - World 4: Where the Silence Ends
+
+Engine: Unity 6000.3.13f1 (Universal Render Pipeline, 2D)
+
+No AI-generated art or audio was used in this project.
+
+
+========================================================
+ART ASSETS
+========================================================
+
+Characters (Saad and Ayesha)
+  Pack:     Character Animation Asset Pack
+  Artist:   Mucho Pixels
+  Link:     https://muchopixels.itch.io/character-animation-asset-pack
+  License:  GameDev Market Pro Licence (use and edit allowed, no redistribution)
+  Used for: Saad (male character), Ayesha (female character, recoloured as a ghost)
+
+House interior tiles (Worlds 3 and 4)
+  Pack:     2D 16px Home Interiors Tileset
+  Artist:   segart
+  Link:     https://segart.itch.io/2d-16px-home-interiors-tileset
+  License:  Free to use in any project (credit appreciated)
+  Used for: Floors, walls, wallpaper, furniture, doors and stairs
+
+Traps (World 3)
+  Pack:     Free Trap Platformer
+  Artist:   BDragon1727
+  Link:     https://bdragon1727.itch.io/free-trap-platformer
+  License:  Free for non-commercial use, no redistribution
+  Used for: Spikes, spear, arrow shooter, fire and moving platforms
+
+Storeroom tiles (World 3)
+  Pack:     Warehouse Tileset
+  Artist:   Guardian
+  Link:     https://guardian5.itch.io/warehouse-tileset
+  License:  Free for personal and commercial use (credit appreciated)
+  Used for: Storeroom walls, crates and shelves
+
+Night sky (World 3 Balcony)
+  Pack:     Starry Night Parallax Background
+  Artist:   Shiroze
+  Link:     https://shiroze.itch.io/starry-night-parallax-background
+  License:  Free to use with credit, no redistribution
+  Used for: Balcony background and falling star
+
+Dark hands (World 3)
+  Pack:     Tentacle sprite-sheet
+  Artist:   alberobello
+  Link:     https://alberobello.itch.io/tentacle-sprite-sheet
+  License:  Pay what you want (credit given)
+  Used for: Dark hands, tinted black
+
+[WORLD 1: THE GRAY FIELDS]
+  Pack:     New Platformer Pack
+  Artist:   Kenney (www.kenney.nl)
+  Link:     https://kenney.nl/assets/new-platformer-pack
+  License:  CC0 1.0
+  Used for: Stone ledges and moving-platform artwork
+
+  Characters: Character Animation Asset Pack by Mucho Pixels
+  Link:      https://muchopixels.itch.io/character-animation-asset-pack
+  License:   GameDev Market Pro Licence (use and edit allowed, no redistribution)
+  Used for:  Saad character animations used in World 1
+
+  Pack:     Tea Time Asset Pack
+  Artist:   Pluto / Paper Pluto
+  Link:     https://paperpluto.itch.io/tea-time-pack
+  License:  Commercial Use License
+  Used for: Teacup and tea-memory artwork
+
+  Pack:     Free Pixel Art Lantern Pack
+  Artist:   karsiori
+  Link:     https://karsiori.itch.io/free-pixel-art-lantern-pack
+  License:  CC0 1.0 (free for commercial and non-commercial use)
+  Used for: World 1 street lantern
+
+  Pack:     Collectables/Checkpoints
+  Artist:   Polar_34
+  Link:     https://polar-34.itch.io/collectablescheckpoints
+  License:  CC0 1.0 (free to use)
+  Used for: World 1 checkpoint animation
+
+  Pack:     Pixel Art Clouds
+  Artist:   Kekaiyo
+  Link:     https://kekaiyo.itch.io/clouds
+  License:  CC BY-SA 4.0 (name-your-price/free download)
+  Used for: World 1 cloud layers and storm-cloud variants
+
+  Pack:     Free Pixel Art Backgrounds for Games (Forest)
+  Artist:   SpritePilot
+  Link:     https://spritepilot.com/free-game-assets/backgrounds
+  License:  CC0 1.0 (free for commercial and non-commercial use)
+  Used for: World 1 forest backdrop
+
+  Original World 1 artwork: clouds, lightning, and enemy particle artwork were
+  created or edited for this project by the team.
+
+[WORLD 2: THE ROAD HOME]
+
+  Pack:     80s Pixel Cars Pack - Retro Vehicle Sprites (64x32)
+  Artist:   JackBurton84
+  Link:     https://jackburton84.itch.io/80s-pixel-cars-pack-retro-vehicle-sprites
+  License:  Free for personal and commercial use; modification allowed;
+            no resale or redistribution, as-is or modified; attribution
+            appreciated.
+  Used for: Traffic cars, trucks, police cars, the family car and the van
+
+  Pack:     Free City Backgrounds Pixel Art ("city 1")
+  Artist:   CraftPix.net
+  Link:     https://craftpix.net/freebies/
+  License:  CraftPix file licence (https://craftpix.net/file-licenses/)
+  Used for: Parallax night-city background and sky
+
+  Pack:     Red Brick Wall - Pixel Art
+  Artist:   Camotim (mrlleok)
+  Link:     https://mrlleok.itch.io/red-brick-wall-pixel-art
+  License:  No licence terms stated on the page; credited as the artist
+            requests ("Credits: Camotim (mrlleok)").
+  Used for: Brick wall at the start of the road
+
+  Characters: Character Animation Asset Pack by Mucho Pixels (see above)
+
+  Font:     Bitcount Grid Double (Cursive)
+  Source:   Google Fonts
+  Link:     https://fonts.google.com/specimen/Bitcount+Grid+Double
+  License:  SIL Open Font License 1.1
+  Used for: Title cards and the Not Yet and Complete screens
+
+  Original World 2 work: the accident scene, rain, smoke and light effects,
+  police lights, health orbs, UI screens and the World 2 scripts were made
+  by the team using the assets above.
+
+Made by the team
+  - Darkness / circle-of-sight effect (generated in code)
+  - Glows around traps, pits and the exit door
+  - Stairwell staircase (built from the stair piece in the house tileset)
+  - Start, "Not yet" and end screens
+
+========================================================
+MUSIC
+========================================================
+
+All music by Scott Buckley, released under CC BY 4.0. www.scottbuckley.com.au
+
+  World 1:  "The Weight of Air - Katabasis I" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  World 2:  "Nightfall" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  World 3:  "Monomyth - The Spaces Between" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  World 4:  "Monomyth - The Encounter" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  Ending:   "A Kind Of Hope" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+
+
+========================================================
+SOUND EFFECTS
+========================================================
+
+  Car passing:     "Car Passing, Multi, A" by InspectorJ (www.jshaw.co.uk) of Freesound.org
+                   https://freesound.org/s/416439 - CC BY 4.0
+  Breathing:       Breathing Sounds Audio Pack by VoiceBosch
+                   https://voicebosch.itch.io/breathing-sounds-audio-pack - CC BY-SA 4.0
+  Arrow shot:      "Bow Arrow Shot" by dorkster
+                   https://opengameart.org/content/bow-arrow-shot - CC BY-SA 3.0
+  Hurt:            "Hurt Sound Effects" by EZduzziteh
+                   https://opengameart.org/content/hurt-sound-effects - CC0
+  Door opening:    "Door Open / Door Close Set" by qubodup
+                   https://opengameart.org/content/door-open-door-close-set - CC0
+  Rain:            "Rain on Window Loop" by alxl
+                   https://opengameart.org/content/rain-on-window-loop - CC0
+  Fire:            "Fireplace Sound Loop"
+                   https://opengameart.org/content/fireplace-sound-loop - CC0
+  Jump, footsteps: RPG Audio by Kenney - https://kenney.nl/assets/rpg-audio - CC0
+  Punch, footsteps on grass: Impact Sounds by Kenney - https://kenney.nl - CC0
+  Pause sound:     Interface Sounds by Kenney - https://kenney.nl/assets/interface-sounds - CC0
+
+
+========================================================
+FONTS
+========================================================
+
+  Font:     Bitcount Grid Double (Cursive)
+  Source:   Google Fonts
+  Link:     https://fonts.google.com/specimen/Bitcount+Grid+Double
+  License:  SIL Open Font License 1.1
+  Used for: Title cards and the Not Yet and Complete screens
+
+
+========================================================
+TOOLS
+========================================================
+Unity 6000.3.13f1, Visual Studio, GitHub Desktop, Photopea (photopea.com), Audacity
+
+
+========================================================
+PLAYTESTERS
+========================================================
+Ahmed, Anas, Aneeq, Awais Gill, Azfar Ali, Eschal, Hassan, Huzefa, Ikramah Elahi,
+Javaria Rizwan, Moiz, Muhammad Ayub Ansari, Noor, Yousuf, Zarrar ul Arfeen
+
+Thank you for playing and helping us make this game better.
+
+
+========================================================
+INSPIRATIONS
+========================================================
+Celeste (Maddy Makes Games, 2018)
+Marvel's Spider-Man 2 (Insomniac Games, 2023)
+Hellblade: Senua's Sacrifice (Ninja Theory, 2017)
+Inside Out (Pixar, 2015)
+
+
+========================================================
+MENTAL HEALTH SUPPORT
+========================================================
+If you or someone you know is struggling, please reach out.
+Rozan Counseling Helpline (Pakistan): 0304 111 1741
+More helplines: https://findahelpline.com/countries/pk
+In an emergency in Pakistan, call 1122.
+
+You are still here.
