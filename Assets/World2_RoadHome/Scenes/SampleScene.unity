@@ -7715,13 +7715,13 @@ MonoBehaviour:
   truckSpawnY: -0.6
   carSpeed: 10.5
   carSpeedAtEnd: 13
-  minDelay: 1.2
-  maxDelay: 2.5
+  minDelay: 1.8
+  maxDelay: 2.8
   despawnX: -9999
   maxSpawnX: 9999
-  rampStartX: 0
+  rampStartX: 20
   rampEndX: 175
-  delayScaleAtEnd: 0.4
+  delayScaleAtEnd: 0.55
   truckChanceAtEnd: 0.4
   pool: {fileID: 714527455}
   levelOver: 0
@@ -16051,6 +16051,7 @@ MonoBehaviour:
   sceneFocus: {fileID: 1916283384}
   panSmooth: 1.5
   zoomOutTo: 8
+  keepSoundWithin: 15
 --- !u!61 &1593626514
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -27,6 +27,9 @@ public class Ending : MonoBehaviour
     public float panSmooth = 1.5f;
     public float zoomOutTo = 6.5f;
 
+    [Tooltip("Cars and trucks this close to Saad still play their passing sound when the ending removes them.")]
+    public float keepSoundWithin = 15f;
+
     bool done;
 
     void OnTriggerEnter2D(Collider2D other)
@@ -40,6 +43,10 @@ public class Ending : MonoBehaviour
 
     IEnumerator EndSequence(GameObject player)
     {
+        // Let nearby cars and the last truck finish their passing sound before they are removed.
+        foreach (CarPassSound pass in FindObjectsByType<CarPassSound>(FindObjectsSortMode.None))
+            pass.LeaveSoundBehind(keepSoundWithin);
+
         if (carSpawner != null)
         {
             carSpawner.levelOver = true;
