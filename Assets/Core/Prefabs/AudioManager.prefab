@@ -124,6 +124,16 @@ MonoBehaviour:
     - {fileID: 8300000, guid: a5ee62558831bfe4cacfd422b55afeb4, type: 3}
     volume: 0.6
     pitchVariation: 0
+  - name: ShadowDash
+    clips:
+    - {fileID: 8300000, guid: 43a406a11ae157945b23e97c1ac8998f, type: 3}
+    volume: 0.9
+    pitchVariation: 0.1
+  - name: ShadowSlam
+    clips:
+    - {fileID: 8300000, guid: 46e046704e525264fb6e8253a8d0638e, type: 3}
+    volume: 1
+    pitchVariation: 0.05
   masterVolume: 1
   musicVolume: 1
   sfxVolume: 1
