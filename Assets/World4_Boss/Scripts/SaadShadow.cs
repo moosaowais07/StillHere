@@ -48,6 +48,18 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
     [Tooltip("How long the landing dust stays before it is removed.")]
     [SerializeField] private float slamDustLifetime = 1f;
 
+    [Header("Sounds (names from the AudioManager's Sounds list; leave empty for none)")]
+    [SerializeField] private string punchSound = "Punch";
+    [SerializeField] private string jumpSound = "Jump";
+    [SerializeField] private string footstepSound = "Footstep";
+    [SerializeField] private string dashSound = "ShadowDash";
+    [SerializeField] private string slamSound = "ShadowSlam";
+    [Tooltip("Played when the dash crashes into the arena wall.")]
+    [SerializeField] private string wallCrashSound = "ShadowSlam";
+    [Tooltip("How loud the shadow's sounds are compared to Saad's (so you can tell them apart).")]
+    [Range(0f, 1f)][SerializeField] private float shadowVolume = 0.7f;
+    [SerializeField] private float stepInterval = 0.32f;
+
     private static Sprite square;
 
     private ShadowArena arena;
@@ -70,7 +82,8 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
     private float mirrorJumpDelay = -1f;
     private float dashTravelled;
     private bool dashHitPlayer;
-    private float baseAlpha = 1f;     // the see-through amount set on the prefab's Sprite Renderer
+    private float baseAlpha = 1f;
+    private float stepTimer;     // the see-through amount set on the prefab's Sprite Renderer
 
     private readonly List<Transform> waves = new List<Transform>();
     private readonly List<int> waveDirections = new List<int>();
@@ -139,6 +152,7 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
                     break;
                 }
                 animationDriver.PlayPunch();
+                PlaySound(punchSound);
                 SetPhase(Phase.Punch, 0.2f, WindupColor);
                 break;
 
@@ -226,6 +240,22 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
         float x = Mathf.Clamp(body.position.x + facing * speed * dt, MinX, MaxX);
         animationDriver.SetMovement((x - body.position.x) / dt, 0f, true);
         body.MovePosition(new Vector2(x, body.position.y));
+
+        // Footsteps while walking on the floor (faster steps when it moves faster).
+        bool walking = Mathf.Abs(x - body.position.x) > 0.0001f && jumpTime <= 0f;
+        if (walking)
+        {
+            stepTimer -= dt;
+            if (stepTimer <= 0f)
+            {
+                PlaySound(footstepSound);
+                stepTimer = stepInterval * (2.9f / speed);
+            }
+        }
+        else
+        {
+            stepTimer = 0f;
+        }
     }
 
     private void StartJump(float height, float duration)
@@ -235,6 +265,7 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
         jumpStartY = body.position.y;
         jumpHeight = height;
         jumpCooldown = Random.Range(1.4f, 2.5f);
+        PlaySound(jumpSound);
     }
 
     private void UpdateJump()
@@ -286,6 +317,7 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
         dashHitPlayer = false;
         phase = Phase.Dash;
         sprite.color = Tint(DashColor);
+        PlaySound(dashSound);
     }
 
     private void UpdateDash(float dt)
@@ -311,6 +343,7 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
         if (hitWall)
         {
             // Crashed into the arena wall: dazed for a long time. Luring it into a wall is the best way to beat it.
+            PlaySound(wallCrashSound);
             SetPhase(Phase.Recover, Enraged ? 1.4f : 1.8f, DazedColor);
             return;
         }
@@ -323,6 +356,7 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
 
     private void LandSlam()
     {
+        PlaySound(slamSound);
         if (slamDustPrefab != null)
         {
             GameObject dust = Instantiate(slamDustPrefab,
@@ -448,6 +482,12 @@ public sealed class SaadShadow : MonoBehaviour, IHittable
         timeRemaining = duration;
         sprite.color = Tint(color);
         animationDriver.SetMovement(0f, 0f, true);
+    }
+
+    private void PlaySound(string soundName)
+    {
+        if (!string.IsNullOrEmpty(soundName))
+            AudioManager.Play(soundName, shadowVolume);
     }
 
     // A phase colour with the shadow's own transparency.
