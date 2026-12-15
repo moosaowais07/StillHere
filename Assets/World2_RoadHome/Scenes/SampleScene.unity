@@ -7713,7 +7713,7 @@ MonoBehaviour:
   spawnDistanceAtEnd: 22
   spawnY: -0.85
   truckSpawnY: -0.6
-  carSpeed: 10.5
+  carSpeed: 9
   carSpeedAtEnd: 13
   minDelay: 1.8
   maxDelay: 2.8
