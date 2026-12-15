@@ -425,9 +425,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeRoom
   startPoint: {fileID: 107084299}
   ayeshaSpot: {fileID: 807828688}
-  firstGlowTime: 1.2
+  firstGlowTime: 0.7
   blinkTime: 0.3
-  darkTime: 4
+  darkTime: 8
 --- !u!4 &177499560
 Transform:
   m_ObjectHideFlags: 0
@@ -5564,9 +5564,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeRoom
   startPoint: {fileID: 518885820}
   ayeshaSpot: {fileID: 537563980}
-  firstGlowTime: 2
-  blinkTime: 0.4
-  darkTime: 3
+  firstGlowTime: 0.6
+  blinkTime: 0.2
+  darkTime: 7
 --- !u!1 &440222601
 GameObject:
   m_ObjectHideFlags: 0
@@ -17005,9 +17005,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeRoom
   startPoint: {fileID: 241039073}
   ayeshaSpot: {fileID: 1987133097}
-  firstGlowTime: 1
+  firstGlowTime: 0.65
   blinkTime: 0.25
-  darkTime: 5
+  darkTime: 8
 --- !u!4 &699093355
 Transform:
   m_ObjectHideFlags: 0
@@ -18976,9 +18976,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeRoom
   startPoint: {fileID: 267198574}
   ayeshaSpot: {fileID: 0}
-  firstGlowTime: 1.2
+  firstGlowTime: 0.7
   blinkTime: 0.3
-  darkTime: 4
+  darkTime: 7
 --- !u!4 &937142344
 Transform:
   m_ObjectHideFlags: 0
@@ -31845,9 +31845,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeRoom
   startPoint: {fileID: 790642457}
   ayeshaSpot: {fileID: 0}
-  firstGlowTime: 1.2
+  firstGlowTime: 0.7
   blinkTime: 0.3
-  darkTime: 4
+  darkTime: 8
 --- !u!4 &1456520844
 Transform:
   m_ObjectHideFlags: 0
@@ -38182,9 +38182,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeRoom
   startPoint: {fileID: 98674860}
   ayeshaSpot: {fileID: 836477009}
-  firstGlowTime: 1
+  firstGlowTime: 0.6
   blinkTime: 0.25
-  darkTime: 6
+  darkTime: 8
 --- !u!4 &1726116762
 Transform:
   m_ObjectHideFlags: 0
@@ -44053,9 +44053,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeRoom
   startPoint: {fileID: 56200928}
   ayeshaSpot: {fileID: 0}
-  firstGlowTime: 1.2
+  firstGlowTime: 0.6
   blinkTime: 0.3
-  darkTime: 4
+  darkTime: 7
 --- !u!4 &1980733302
 Transform:
   m_ObjectHideFlags: 0
