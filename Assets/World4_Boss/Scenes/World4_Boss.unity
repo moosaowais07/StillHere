@@ -8509,6 +8509,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.size
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[11].name
+      value: ShadowDash
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[12].name
+      value: ShadowSlam
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[11].volume
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[12].volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[11].pitchVariation
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[12].pitchVariation
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[11].clips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: sounds.Array.data[12].clips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: 'sounds.Array.data[11].clips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 43a406a11ae157945b23e97c1ac8998f, type: 3}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: 'sounds.Array.data[12].clips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 46e046704e525264fb6e8253a8d0638e, type: 3}
+    - target: {fileID: 4268303005747460536, guid: 0668c1175a5823e4894f44c956fb22af, type: 3}
+      propertyPath: 'sounds.Array.data[12].clips.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 46e046704e525264fb6e8253a8d0638e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
