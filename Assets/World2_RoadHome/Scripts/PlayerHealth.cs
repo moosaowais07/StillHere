@@ -65,11 +65,6 @@ public class PlayerHealth : MonoBehaviour
         currentOrbs--;
         invincibleUntil = Time.time + invincibleTime;
 
-        if (releasedOrbPrefab != null)
-        {
-            Instantiate(releasedOrbPrefab, transform.position, Quaternion.identity);
-        }
-
         if (currentOrbs <= 0)
         {
             StartCoroutine(Die());

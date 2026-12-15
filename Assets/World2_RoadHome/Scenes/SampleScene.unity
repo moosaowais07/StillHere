@@ -7713,16 +7713,16 @@ MonoBehaviour:
   spawnDistanceAtEnd: 22
   spawnY: -0.85
   truckSpawnY: -0.6
-  carSpeed: 9
+  carSpeed: 10.5
   carSpeedAtEnd: 13
-  minDelay: 2
-  maxDelay: 4
+  minDelay: 1.2
+  maxDelay: 2.5
   despawnX: -9999
   maxSpawnX: 9999
   rampStartX: 0
   rampEndX: 175
-  delayScaleAtEnd: 0.6
-  truckChanceAtEnd: 0.25
+  delayScaleAtEnd: 0.4
+  truckChanceAtEnd: 0.4
   pool: {fileID: 714527455}
   levelOver: 0
 --- !u!4 &721530184
